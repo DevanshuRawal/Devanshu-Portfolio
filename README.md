@@ -6,7 +6,7 @@ Personal developer portfolio showcasing full-stack web engineering, WordPress & 
 
 - **💼 Role Focus:** Full Stack Developer • WordPress Developer • Software Developer & Tester
 - **📍 Location:** Jaipur, Rajasthan, India
-- **🌐 Live Portfolio:** [devanshu-rawal-portfolio.netlify.app](https://devanshu-rawal-portfolio.netlify.app/)
+- **🌐 Live Portfolio:** https://devanshu-portfolio-amber.vercel.app/
 - **📄 Resume / CV:** Direct download via `Devanshu_Rawal_CV.pdf`
 
 ## 🛠️ Tech Stack & Tools
