@@ -336,29 +336,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #F59E56;
     }
-
-    /* Clean White Paper Output When Printing CV Modal */
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #resumePrintableArea,
-      #resumePrintableArea * {
-        visibility: visible;
-      }
-      #resumePrintableArea {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 20px !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-    }
   </style>
 </head>
 <body class="bg-black text-[#F5F3EE] antialiased selection:bg-[#5EEAD4]/25 selection:text-[#F5F3EE]">
@@ -371,7 +348,7 @@
   </div>
 
   <!-- =========================================================================
-       1. PERMANENTLY FIXED TOP HEADER WITH WARM AMBER ACTIVE PILL
+1. PERMANENTLY FIXED TOP HEADER WITH WARM AMBER ACTIVE PILL
        ========================================================================= -->
   <header id="mainHeader">
     <div id="scrollProgressBar"></div>
@@ -402,6 +379,7 @@
       <div class="flex items-center gap-2 shrink-0">
         <!-- Ctrl + K Command Palette Trigger -->
         <button
+          type="button"
           onclick="openCommandPalette()"
           title="Command Palette (Ctrl + K)"
           class="hidden sm:flex px-3 py-2 rounded-xl text-xs font-mono bg-[#0B0B0F] hover:bg-[#0D0E12] text-[#F5F3EE] border border-white/15 hover:border-[#5EEAD4] transition-all items-center gap-2 cursor-pointer"
@@ -410,14 +388,16 @@
           <kbd class="text-[11px] text-[#9CA3AF]">Ctrl+K</kbd>
         </button>
 
-        <!-- Warm Amber Resume / CV Printable Modal Trigger -->
-        <button
-          onclick="openResumeModal()"
+        <!-- Direct Resume / CV PDF Download Link -->
+        <a
+          href="./Devanshu_Rawal_CV.pdf"
+          download="Devanshu_Rawal_CV.pdf"
+          onclick="showToast('Downloading Devanshu_Rawal_CV.pdf...')"
           class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F59E56] hover:bg-[#F7AE70] text-[#0B0B0F] transition-all flex items-center gap-1.5 shadow-[0_0_20px_rgba(245,158,86,0.28)] cursor-pointer"
         >
-          <i class="fa-regular fa-file-lines"></i>
+          <i class="fa-solid fa-file-arrow-down"></i>
           <span>Resume / CV</span>
-        </button>
+        </a>
       </div>
     </div>
   </header>
@@ -425,7 +405,7 @@
   <!-- Main Content Layer over Solid Pure #000000 Black Background -->
   <main id="top" class="relative z-[1] pt-20 bg-black">
     <!-- =========================================================================
-         2. HERO SECTION (HI, I'M DEVANSHU RAWAL + THREE.JS 3D WIREFRAME CORE)
+2. HERO SECTION (HI, I'M DEVANSHU RAWAL + THREE.JS 3D WIREFRAME CORE)
          ========================================================================= -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -442,16 +422,16 @@
             </h1>
 
             <div class="mt-4 flex flex-wrap items-center gap-2 font-mono text-xs">
-            <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#F29F67] font-semibold">
-              Full Stack Developer
-            </span>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#5EEAD4] font-semibold">
-              WordPress Developer
-            </span>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#38BDF8] font-semibold">
-              Problem Solver
-            </span>
-          </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#F29F67] font-semibold">
+                Full Stack Developer
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#5EEAD4] font-semibold">
+                WordPress Developer
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#38BDF8] font-semibold">
+                Problem Solver
+              </span>
+            </div>
           </div>
 
           <p class="text-sm sm:text-base text-[#9CA3AF] leading-relaxed max-w-2xl">
@@ -488,6 +468,7 @@
               <span>LeetCode</span>
             </a>
             <button
+              type="button"
               onclick="copyText(PORTFOLIO_DATA.profile.email, 'Email copied: ' + PORTFOLIO_DATA.profile.email)"
               class="px-3.5 py-2 rounded-full bg-[#0B0B0F] border border-white/10 hover:border-[#F59E56] text-[#F5F3EE] hover:text-[#F59E56] flex items-center gap-2 transition-all cursor-pointer"
             >
@@ -507,6 +488,7 @@
             </a>
 
             <button
+              type="button"
               onclick="openWhatsAppWidgetAndPreset()"
               class="px-5 py-3 rounded-xl bg-[#0B0B0F] hover:bg-[#25D366]/15 text-[#25D366] border border-[#25D366]/65 hover:border-[#25D366] font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer"
             >
@@ -514,13 +496,15 @@
               <span>WhatsApp Chat</span>
             </button>
 
-            <button
-              onclick="openResumeModal()"
+            <a
+              href="./Devanshu_Rawal_CV.pdf"
+              download="Devanshu_Rawal_CV.pdf"
+              onclick="showToast('Downloading Devanshu_Rawal_CV.pdf...')"
               class="px-5 py-3 rounded-xl bg-[#0B0B0F] hover:bg-[#0D0E12] text-[#F5F3EE] border border-white/15 hover:border-[#5EEAD4] font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer"
             >
-              <i class="fa-regular fa-file-lines text-[#5EEAD4]"></i>
+              <i class="fa-solid fa-file-arrow-down text-[#5EEAD4]"></i>
               <span>Resume / CV</span>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -553,7 +537,7 @@
     </section>
 
     <!-- =========================================================================
-         3. 2-COLUMN ABOUT ME SECTION ('INSIDE MY DEVELOPMENT STUDIO')
+3. 2-COLUMN ABOUT ME SECTION ('INSIDE MY DEVELOPMENT STUDIO')
          ========================================================================= -->
     <section id="about-me" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -628,6 +612,7 @@
               </a>
 
               <button
+                type="button"
                 onclick="toggleWhatsAppPopup()"
                 aria-label="WhatsApp Direct"
                 title="WhatsApp Quick-Chat"
@@ -639,7 +624,7 @@
           </div>
         </div>
 
-        <!-- Right Column: 3D Perspective-Tilt Teal-Glow Engineering Snapshot Card (5 Cols — NO Portrait Photo/Avatar) -->
+        <!-- Right Column: 3D Perspective-Tilt Teal-Glow Engineering Snapshot Card (5 Cols) -->
         <div class="lg:col-span-5 electric-card-wrapper">
           <div class="electric-card teal-ambient-card p-6 sm:p-8 h-full flex flex-col justify-between">
             <div>
@@ -676,7 +661,7 @@
     </section>
 
     <!-- =========================================================================
-         4. INDUSTRIAL EXPERIENCE SECTION (PURE WORK & INTERNSHIP ROLES ONLY)
+4. INDUSTRIAL EXPERIENCE SECTION (PURE WORK & INTERNSHIP ROLES ONLY)
          ========================================================================= -->
     <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
       <div class="mb-10">
@@ -686,12 +671,11 @@
         </h2>
       </div>
 
-      <!-- Vertical Timeline Container (Pure Roles & Internships — Projects Separated Below) -->
       <div id="experienceTimeline" class="relative pl-6 sm:pl-10 border-l-2 border-[#5EEAD4]/25 space-y-8"></div>
     </section>
 
     <!-- =========================================================================
-         5. PROJECTS SECTION (LIVE GITHUB REPOSITORIES + FEATURED BUILDS)
+5. PROJECTS SECTION (LIVE GITHUB REPOSITORIES + FEATURED BUILDS)
          ========================================================================= -->
     <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -707,6 +691,7 @@
 
         <div class="flex flex-wrap items-center gap-2.5">
           <button
+            type="button"
             onclick="fetchGitHubRepositories(true)"
             class="px-3.5 py-2 rounded-xl text-xs font-mono bg-[#0B0B0F] text-[#F5F3EE] border border-white/15 hover:border-[#5EEAD4] transition-all flex items-center gap-2 cursor-pointer"
           >
@@ -727,7 +712,7 @@
 
       <!-- Dynamic Language Filter Pills -->
       <div id="languageFilterBar" class="flex flex-wrap gap-2 mb-8">
-        <button onclick="filterReposByLanguage('ALL', this)" class="repo-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#F59E56] text-[#0B0B0F] transition-all cursor-pointer">
+        <button type="button" onclick="filterReposByLanguage('ALL', this)" class="repo-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#F59E56] text-[#0B0B0F] transition-all cursor-pointer">
           All Projects
         </button>
       </div>
@@ -756,7 +741,7 @@
     </section>
 
     <!-- =========================================================================
-         6. SKILLS SECTION (CATEGORIZED 3D-TILT CARDS WITH OFFICIAL LOGOS)
+6. SKILLS SECTION (CATEGORIZED 3D-TILT CARDS WITH OFFICIAL LOGOS)
          ========================================================================= -->
     <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
       <div class="mb-10">
@@ -776,7 +761,7 @@
     </section>
 
     <!-- =========================================================================
-         7. EDUCATION & CREDENTIALS SECTION (PERCENTAGES, 9 CERTS & 6 LEETCODE BADGES)
+7. EDUCATION & CREDENTIALS SECTION (PERCENTAGES, 9 CERTS & 6 LEETCODE BADGES)
          ========================================================================= -->
     <section id="certifications" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
       <div class="mb-10">
@@ -787,10 +772,8 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Education Column (Exact Percentages Only — Zero University/School Names) -->
         <div id="educationContainer" class="lg:col-span-5 space-y-4"></div>
 
-        <!-- All 9 Verified Certifications Grid -->
         <div class="lg:col-span-7">
           <div class="electric-card-wrapper h-full">
             <div class="electric-card p-6 sm:p-7 h-full">
@@ -835,7 +818,7 @@
     </section>
 
     <!-- =========================================================================
-         8. CONTACT SECTION WITH CONDITIONAL 5-ROLE WHATSAPP INQUIRY CARD
+8. CONTACT SECTION WITH CONDITIONAL 5-ROLE WHATSAPP INQUIRY CARD
          ========================================================================= -->
     <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
       <div class="electric-card-wrapper">
@@ -857,6 +840,7 @@
                     <i class="fa-regular fa-envelope"></i>
                   </span>
                   <button
+                    type="button"
                     onclick="copyText(PORTFOLIO_DATA.profile.email, 'Email copied: ' + PORTFOLIO_DATA.profile.email)"
                     class="hover:text-[#F59E56] font-mono text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
                   >
@@ -970,7 +954,7 @@
   </footer>
 
   <!-- =========================================================================
-       9. FLOATING BOTTOM-RIGHT WHATSAPP ICON BUTTON & QUICK-CHAT POPOVER
+9. FLOATING BOTTOM-RIGHT WHATSAPP ICON BUTTON & QUICK-CHAT POPOVER
        ========================================================================= -->
   <div id="whatsappWidgetContainer">
     <div id="whatsappPopup" class="hidden mb-3.5 w-80 sm:w-[360px] rounded-2xl bg-[#0B0B0F] border border-[#25D366]/65 shadow-[0_24px_60px_rgba(0,0,0,1)] overflow-hidden">
@@ -989,7 +973,7 @@
             </p>
           </div>
         </div>
-        <button onclick="toggleWhatsAppPopup()" aria-label="Close WhatsApp Chat" class="text-[#9CA3AF] hover:text-[#F5F3EE] p-1 cursor-pointer">
+        <button type="button" onclick="toggleWhatsAppPopup()" aria-label="Close WhatsApp Chat" class="text-[#9CA3AF] hover:text-[#F5F3EE] p-1 cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -1001,6 +985,7 @@
 
         <div class="space-y-2">
           <button
+            type="button"
             onclick="sendQuickWhatsApp('Hi Devanshu, I came across your portfolio and would like to connect regarding a Full Stack Job opportunity involving WhatsApp integration.')"
             class="w-full text-left px-3 py-2 rounded-xl bg-black hover:bg-[#0D0E12] border border-white/10 hover:border-[#25D366]/65 text-xs text-[#F5F3EE] transition-all flex items-center justify-between cursor-pointer"
           >
@@ -1009,6 +994,7 @@
           </button>
 
           <button
+            type="button"
             onclick="sendQuickWhatsApp(PORTFOLIO_DATA.whatsappPresets['Software Developer Engineer and Testing'])"
             class="w-full text-left px-3 py-2 rounded-xl bg-black hover:bg-[#0D0E12] border border-white/10 hover:border-[#25D366]/65 text-xs text-[#F5F3EE] transition-all flex items-center justify-between cursor-pointer"
           >
@@ -1017,6 +1003,7 @@
           </button>
 
           <button
+            type="button"
             onclick="sendQuickWhatsApp(PORTFOLIO_DATA.whatsappPresets['WordPress Developer'])"
             class="w-full text-left px-3 py-2 rounded-xl bg-black hover:bg-[#0D0E12] border border-white/10 hover:border-[#25D366]/65 text-xs text-[#F5F3EE] transition-all flex items-center justify-between cursor-pointer"
           >
@@ -1044,6 +1031,7 @@
     </div>
 
     <button
+      type="button"
       onclick="toggleWhatsAppPopup()"
       aria-label="Open WhatsApp Chat"
       title="Chat on WhatsApp"
@@ -1072,7 +1060,7 @@
           placeholder="Type a command (WhatsApp, Resume, Experience, Projects, Skills)..."
           class="w-full bg-transparent text-sm text-[#F5F3EE] placeholder-[#9CA3AF]/60 focus:outline-none"
         />
-        <button onclick="closeCommandPalette()" class="px-2 py-0.5 rounded bg-black border border-white/10 font-mono text-[10px] text-[#9CA3AF] cursor-pointer">
+        <button type="button" onclick="closeCommandPalette()" class="px-2 py-0.5 rounded bg-black border border-white/10 font-mono text-[10px] text-[#9CA3AF] cursor-pointer">
           ESC
         </button>
       </div>
@@ -1090,7 +1078,7 @@
           <span id="modalRole" class="font-mono text-xs uppercase tracking-wider text-[#5EEAD4]">Project Details</span>
           <h3 id="modalTitle" class="mt-1 text-2xl font-bold text-[#F5F3EE]">Project Name</h3>
         </div>
-        <button onclick="closeProjectModal()" class="p-2 rounded-xl bg-black border border-white/10 text-[#9CA3AF] hover:text-[#F5F3EE] cursor-pointer">
+        <button type="button" onclick="closeProjectModal()" class="p-2 rounded-xl bg-black border border-white/10 text-[#9CA3AF] hover:text-[#F5F3EE] cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -1121,106 +1109,9 @@
           <i class="fa-brands fa-github"></i>
           <span>Open Source Code</span>
         </a>
-        <button onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl bg-black text-[#F5F3EE] border border-white/10 text-xs font-medium cursor-pointer">
+        <button type="button" onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl bg-black text-[#F5F3EE] border border-white/10 text-xs font-medium cursor-pointer">
           Close
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================================
-       PRINTABLE RESUME / CV PREVIEW MODAL (ZERO UNIVERSITY OR SCHOOL NAMES)
-       ========================================================================= -->
-  <div id="resumeModal" class="fixed inset-0 z-[10000] hidden items-center justify-center p-4 bg-black/95">
-    <div class="bg-[#0B0B0F] border border-white/15 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="no-print sticky top-0 z-10 bg-black px-6 py-4 border-b border-white/10 flex items-center justify-between">
-        <span class="font-mono text-xs text-[#5EEAD4]">Official Curriculum Vitae — Devanshu Rawal</span>
-        <div class="flex items-center gap-2.5">
-          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#F59E56] hover:bg-[#F7AE70] text-[#0B0B0F] font-bold text-xs flex items-center gap-1.5 cursor-pointer">
-            <i class="fa-solid fa-print"></i>
-            <span>Print / Save as PDF</span>
-          </button>
-          <button onclick="closeResumeModal()" class="p-2 rounded-xl bg-[#0B0B0F] border border-white/10 text-[#9CA3AF] hover:text-[#F5F3EE] cursor-pointer">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-      </div>
-
-      <div id="resumePrintableArea" class="p-6 sm:p-10 bg-[#0B0B0F] text-[#F5F3EE] space-y-6 text-xs sm:text-sm">
-        <div class="border-b border-white/15 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#F5F3EE]">DEVANSHU RAWAL</h2>
-            <p class="font-mono text-xs text-[#F59E56] mt-1">Full Stack Developer • Software Developer &amp; Tester • WordPress Developer</p>
-          </div>
-          <div class="font-mono text-[11px] text-[#9CA3AF] space-y-1 sm:text-right">
-            <p>Jaipur, Rajasthan, India</p>
-            <p>+91 89059 37566 | devanshurawal27@gmail.com</p>
-            <p>github.com/DevanshuRawal | linkedin.com/in/devanshurawal27</p>
-          </div>
-        </div>
-
-        <div>
-          <h3 class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] font-bold mb-2">Objective &amp; Summary</h3>
-          <p class="text-[#9CA3AF] leading-relaxed">
-            Computer Science graduate with a strong foundation in full-stack development, data structures, and problem-solving. Experienced in React.js, Java, Spring Boot, Python, SQL, MySQL, MongoDB, WordPress/Elementor, RESTful APIs, SDLC/STLC, and AI data validation pipelines.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] font-bold mb-2">Technical Skills</h3>
-          <p class="text-[#9CA3AF] leading-relaxed">
-            <strong class="text-[#F5F3EE]">Programming:</strong> Java, JavaScript, Python, C, SQL<br />
-            <strong class="text-[#F5F3EE]">Web Technologies:</strong> React.js, HTML5, CSS3, Spring Boot, REST APIs, Bootstrap, WordPress, Elementor<br />
-            <strong class="text-[#F5F3EE]">Databases &amp; Tools:</strong> MySQL, MongoDB, Git, GitHub, Postman, VS Code, IntelliJ IDEA, Eclipse, Maven, XAMPP<br />
-            <strong class="text-[#F5F3EE]">Data Analytics &amp; Core Concepts:</strong> Data Preprocessing, Data Validation, Model Evaluation, Anomaly Detection, Excel, DSA, OOP, DBMS, SDLC, STLC, Cloud Computing (AWS Basics)
-          </p>
-        </div>
-
-        <div>
-          <h3 class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] font-bold mb-2">Industrial Experience</h3>
-          <div class="space-y-3 text-[#9CA3AF]">
-            <div>
-              <div class="flex justify-between font-bold text-[#F5F3EE]">
-                <span>Full Stack Engineer Intern — Indoria Technologies Pvt. Ltd. (Maharashtra, India)</span>
-                <span class="font-mono text-xs text-[#9CA3AF]">August 2026 – Present</span>
-              </div>
-              <p class="mt-0.5">Owned end-to-end SDLC and STLC to design, build, and deploy React.js/HTML5/CSS3 frontend modules, Java &amp; Spring Boot RESTful APIs/microservices, indexed MySQL database schemas, automated backend data pipelines, and Postman/GitHub release workflows.</p>
-            </div>
-            <div>
-              <div class="flex justify-between font-bold text-[#F5F3EE]">
-                <span>Stock Research Analyst — The Trading Fox (Jaipur, Hybrid)</span>
-                <span class="font-mono text-xs text-[#9CA3AF]">Apr 2026 – Jun 2026</span>
-              </div>
-              <p class="mt-0.5">Analyzed extensive financial datasets, equity price action, and technical momentum indicators; developed disciplined risk-management frameworks, quantitative entry/exit models, and structured analytical reports.</p>
-            </div>
-            <div>
-              <div class="flex justify-between font-bold text-[#F5F3EE]">
-                <span>AI Intern — VertexPlus Technologies Ltd. (Client: Nokia • Jaipur, Hybrid)</span>
-                <span class="font-mono text-xs text-[#9CA3AF]">Apr 2025 – Jun 2025</span>
-              </div>
-              <p class="mt-0.5">Collaborated in a 20-member team on an AI-based object detection system for pole validation for client Nokia, performing large-scale data preprocessing, annotation, anomaly correction, model training evaluation, and AI pipeline deployment.</p>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <h3 class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] font-bold mb-2">Featured Projects</h3>
-          <p class="text-[#9CA3AF] leading-relaxed">
-            • <strong class="text-[#F5F3EE]">AI-Powered Job Portal (Web Application):</strong> Full-stack recruitment platform with React.js, Java, Spring Boot, MySQL, and REST APIs featuring AI-driven resume parsing and automated candidate-job matching.<br />
-            • <strong class="text-[#F5F3EE]">Student Result Management System:</strong> Java, Spring Boot, MySQL, REST API, JDBC, and Git academic portal automating student records, marks, and grade calculations.<br />
-            • <strong class="text-[#F5F3EE]">Inventory Management System &amp; ATM Management System:</strong> Java, Spring Boot, MySQL, and JDBC systems for real-time stock/low-stock tracking and secure banking transaction workflows.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] font-bold mb-2">Education &amp; Credentials</h3>
-          <p class="text-[#9CA3AF] leading-relaxed">
-            • <strong class="text-[#F5F3EE]">B.Tech in Computer Science &amp; Engineering (2022–2026)</strong> — Percentage: 71%<br />
-            • <strong class="text-[#F5F3EE]">Senior Secondary / Class XII (2020–2021)</strong> — Percentage: 91% | <strong class="text-[#F5F3EE]">Secondary / Class X (2018–2019)</strong> — Percentage: 69%<br />
-            • <strong class="text-[#F5F3EE]">Certifications (9):</strong> Software Engineer (HackerRank), Frontend Developer React (HackerRank), 160 Days of Problem Solving (GeeksforGeeks), AWS Academy Cloud Architecting (AWS), Technology Job Simulation (Deloitte Australia), Data Analytics (Deloitte Australia), GenAI Powered Data Analytics (Tata), AU Project Finance (White &amp; Case), SQL Basic (HackerRank).<br />
-            • <strong class="text-[#F5F3EE]">LeetCode Achievements (6):</strong> 100 Days Badge, 50 Days Badge, Daily Coding Challenge Monthly Badges (Aug–Nov) • 300+ DSA Problems Solved in Java.
-          </p>
-        </div>
       </div>
     </div>
   </div>
@@ -1237,6 +1128,8 @@
         whatsappNumber: '918905937566',
         phoneDisplay: '+91 89059 37566',
         location: 'Jaipur, Rajasthan, India',
+        cvFile: './Devanshu_Rawal_CV.pdf',
+        cvDownloadName: 'Devanshu_Rawal_CV.pdf',
         githubUsername: 'DevanshuRawal',
         githubUrl: 'https://github.com/DevanshuRawal',
         linkedinUrl: 'https://www.linkedin.com/in/devanshurawal27',
@@ -1274,7 +1167,6 @@
         ]
       },
 
-      // Exact 3 Industrial Experience Roles from Cv.pdf (No Projects Here)
       experience: [
         {
           roleTitle: 'Full Stack Engineer Intern',
@@ -1322,7 +1214,6 @@
         }
       ],
 
-      // Exact Personal & Academic Projects from Cv.pdf
       fallbackProjects: [
         {
           id: 'cv-ai-job-portal',
@@ -1394,7 +1285,6 @@
         }
       ],
 
-      // Categorized Skills from Cv.pdf with Official SVG/CDN Logos
       skills: [
         {
           category: 'Programming & Databases',
@@ -1466,7 +1356,6 @@
         { label: 'Cloud Computing (AWS Basics)', icon: 'fa-brands fa-aws text-[#F59E56] text-[12px]' }
       ],
 
-      // Education — Exact Percentages Only (Zero University or School Names)
       education: [
         {
           period: '2022 – 2026',
@@ -1494,7 +1383,6 @@
         }
       ],
 
-      // Exact 9 Verified Certifications from Cv.pdf
       certifications: [
         { title: 'Software Engineer', issuer: 'HackerRank (2026)', iconHtml: '<i class="fa-brands fa-hackerrank text-[#5EEAD4] text-sm mt-0.5"></i>' },
         { title: 'Frontend Developer (React)', issuer: 'HackerRank (2026)', iconHtml: '<i class="devicon-react-original colored text-sm mt-0.5"></i>' },
@@ -1507,7 +1395,6 @@
         { title: 'SQL (Basic)', issuer: 'HackerRank', iconHtml: '<i class="devicon-mysql-original colored text-sm mt-0.5"></i>', fullSpan: true }
       ],
 
-      // All 6 LeetCode Achievements & Daily Coding Challenge Badges
       leetcodeBadges: [
         { tag: 'Milestone Badge', title: '100 Days Badge', subtitle: 'LeetCode • 100-Day Streak', icon: 'fa-solid fa-gem text-[#F59E56] text-xl', border: 'border-[#F59E56]/45', iconBorder: 'border-[#F59E56]/60', tagColor: 'text-[#F29F67]' },
         { tag: 'Milestone Badge', title: '50 Days Badge', subtitle: 'LeetCode • 50-Day Streak (2026)', icon: 'fa-solid fa-shield-halved text-[#5EEAD4] text-xl', border: 'border-[#5EEAD4]/35', iconBorder: 'border-[#5EEAD4]/55', tagColor: 'text-[#5EEAD4]' },
@@ -1531,8 +1418,17 @@
 
     let displayedRepos = [...PORTFOLIO_DATA.fallbackProjects];
 
+    function downloadResumePDF() {
+      showToast('Downloading Devanshu_Rawal_CV.pdf...');
+      const link = document.createElement('a');
+      link.href = PORTFOLIO_DATA.profile.cvFile;
+      link.download = PORTFOLIO_DATA.profile.cvDownloadName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
     function renderStructuredSections() {
-      // 1. About Me Metrics & Pillars
       const metricsEl = document.getElementById('aboutMetricsGrid');
       if (metricsEl) {
         metricsEl.innerHTML = PORTFOLIO_DATA.aboutSnapshot.metrics.map(m => `
@@ -1560,7 +1456,6 @@
         `;
       }
 
-      // 2. Industrial Experience Vertical Timeline (Pure Roles & Internships)
       const timelineEl = document.getElementById('experienceTimeline');
       if (timelineEl) {
         timelineEl.innerHTML = PORTFOLIO_DATA.experience.map(item => `
@@ -1590,7 +1485,6 @@
         `).join('');
       }
 
-      // 3. Categorized Skills Cards
       const skillsEl = document.getElementById('skillsContainer');
       if (skillsEl) {
         skillsEl.innerHTML = PORTFOLIO_DATA.skills.map(group => `
@@ -1627,7 +1521,6 @@
         `).join('');
       }
 
-      // 4. Education (Exact Percentages Only — Zero University or School Names)
       const eduEl = document.getElementById('educationContainer');
       if (eduEl) {
         eduEl.innerHTML = PORTFOLIO_DATA.education.map(edu => `
@@ -1645,7 +1538,6 @@
         `).join('');
       }
 
-      // 5. All 9 Verified Certifications
       const certsHeading = document.getElementById('certificationsHeading');
       if (certsHeading) {
         certsHeading.textContent = `Verified Certifications (${PORTFOLIO_DATA.certifications.length})`;
@@ -1664,7 +1556,6 @@
         `).join('');
       }
 
-      // 6. All 6 LeetCode Badges
       const badgesGrid = document.getElementById('leetcodeBadgesGrid');
       if (badgesGrid) {
         badgesGrid.innerHTML = PORTFOLIO_DATA.leetcodeBadges.map(badge => `
@@ -1688,7 +1579,6 @@
         .replace(/\b\w/g, ch => ch.toUpperCase());
     }
 
-    // Live Fetch from GitHub API Excluding 'devanshurawal.github.io', 'devanshurawal' & Forks
     async function fetchGitHubRepositories(isManualSync = false) {
       const statusEl = document.getElementById('githubSyncStatus');
       const syncIcon = document.getElementById('syncIcon');
@@ -1778,6 +1668,7 @@
           : displayedRepos.filter(r => r.language === lang).length;
         return `
           <button
+            type="button"
             onclick="filterReposByLanguage('${lang.replace(/'/g, "\\'")}', this)"
             class="repo-filter-btn px-4 py-2 rounded-xl text-xs ${isAll ? 'font-bold bg-[#F59E56] text-[#0B0B0F]' : 'font-medium bg-[#0B0B0F] text-[#9CA3AF] border border-white/10 hover:border-[#5EEAD4]/60'} transition-all cursor-pointer"
           >
@@ -1886,7 +1777,6 @@
       attachElectricCardTilt();
     }
 
-    // Attach 3D Perspective Tilt & Cursor Spotlight to All Electric Cards
     function attachElectricCardTilt() {
       document.querySelectorAll('.electric-card').forEach(card => {
         if (card.dataset.tiltBound === 'true') return;
@@ -1912,7 +1802,6 @@
       });
     }
 
-    // Project Details Modal
     function openProjectModal(repoId) {
       const repo = displayedRepos.find(r => r.id === String(repoId));
       if (!repo) return;
@@ -1953,20 +1842,6 @@
       modal.classList.remove('flex');
     }
 
-    // Resume / CV Modal
-    function openResumeModal() {
-      const modal = document.getElementById('resumeModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeResumeModal() {
-      const modal = document.getElementById('resumeModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // Floating WhatsApp Quick-Chat Controls
     function toggleWhatsAppPopup() {
       const popup = document.getElementById('whatsappPopup');
       if (popup) popup.classList.toggle('hidden');
@@ -1977,7 +1852,6 @@
       if (popup) popup.classList.remove('hidden');
     }
 
-    // Exact 5-Role Conditional Logic for Contact WhatsApp Card
     function applyContactRolePreset(selectedRole) {
       const msgBox = document.getElementById('recruiterMsg');
       const customInput = document.getElementById('customRoleInput');
@@ -2046,7 +1920,6 @@
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     }
 
-    // Clipboard & Toast Notification
     function showToast(message) {
       const toast = document.getElementById('toast');
       document.getElementById('toastMessage').textContent = message;
@@ -2066,9 +1939,6 @@
       showToast(successMsg);
     }
 
-    // =========================================================================
-    // HEADER SLIDING MAGNETIC ACTIVE PILL, SCROLL PROGRESS & COMMAND PALETTE
-    // =========================================================================
     function initHeaderNavigationAndProgress() {
       const progressBar = document.getElementById('scrollProgressBar');
       const navContainer = document.getElementById('navPillContainer');
@@ -2126,7 +1996,7 @@
 
     const COMMAND_ACTIONS = [
       { label: 'Open WhatsApp Quick-Chat', hint: 'Direct Chat', icon: 'fa-brands fa-whatsapp text-[#25D366]', action: () => { closeCommandPalette(); openWhatsAppWidgetAndPreset(); } },
-      { label: 'View / Print Resume (PDF)', hint: 'CV Modal', icon: 'fa-regular fa-file-lines text-[#F59E56]', action: () => { closeCommandPalette(); openResumeModal(); } },
+      { label: 'Download Resume (Devanshu_Rawal_CV.pdf)', hint: 'PDF Download', icon: 'fa-solid fa-file-arrow-down text-[#F59E56]', action: () => { closeCommandPalette(); downloadResumePDF(); } },
       { label: 'Copy Email Address', hint: 'devanshurawal27@gmail.com', icon: 'fa-regular fa-envelope text-[#5EEAD4]', action: () => { closeCommandPalette(); copyText(PORTFOLIO_DATA.profile.email, 'Email copied: ' + PORTFOLIO_DATA.profile.email); } },
       { label: 'Jump to About Me', hint: '#about-me', icon: 'fa-regular fa-user text-[#F29F67]', action: () => { closeCommandPalette(); document.getElementById('about-me')?.scrollIntoView({ behavior: 'smooth' }); } },
       { label: 'Jump to Industrial Experience', hint: '#experience', icon: 'fa-solid fa-briefcase text-[#5EEAD4]', action: () => { closeCommandPalette(); document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }); } },
@@ -2205,11 +2075,9 @@
       } else if (e.key === 'Escape') {
         closeCommandPalette();
         closeProjectModal();
-        closeResumeModal();
       }
     });
 
-    // Hero Interactive Three.js 3D Wireframe Core on Transparent Pitch-Black Container
     function initHeroWireframeCore() {
       const wrapper = document.getElementById('hero3dContainer');
       const canvas = document.getElementById('heroPlanetCanvas');
@@ -2228,7 +2096,6 @@
       const group = new THREE.Group();
       scene.add(group);
 
-      // Outer Mint-Teal Wireframe Icosahedron
       const outerGeo = new THREE.IcosahedronGeometry(1.42, 1);
       const outerMat = new THREE.MeshBasicMaterial({
         color: 0x5EEAD4,
@@ -2239,7 +2106,6 @@
       const outerMesh = new THREE.Mesh(outerGeo, outerMat);
       group.add(outerMesh);
 
-      // Inner Warm Peach-Amber Core Polyhedron
       const innerGeo = new THREE.OctahedronGeometry(0.8, 1);
       const innerMat = new THREE.MeshBasicMaterial({
         color: 0xF59E56,
@@ -2250,7 +2116,6 @@
       const innerMesh = new THREE.Mesh(innerGeo, innerMat);
       group.add(innerMesh);
 
-      // Orbital Torus Ring 1 (Electric Cyan)
       const ring1Geo = new THREE.TorusGeometry(2.02, 0.016, 16, 100);
       const ring1Mat = new THREE.MeshBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: 0.55 });
       const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
@@ -2258,7 +2123,6 @@
       ring1.rotation.y = Math.PI / 6;
       group.add(ring1);
 
-      // Orbital Torus Ring 2 (Warm Peach-Amber)
       const ring2Geo = new THREE.TorusGeometry(2.3, 0.014, 16, 100);
       const ring2Mat = new THREE.MeshBasicMaterial({ color: 0xF59E56, transparent: true, opacity: 0.5 });
       const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
@@ -2266,7 +2130,6 @@
       ring2.rotation.y = -Math.PI / 5;
       group.add(ring2);
 
-      // Orbital Particles Ring
       const orbitalCount = 110;
       const orbPositions = new Float32Array(orbitalCount * 3);
       const orbColors = new Float32Array(orbitalCount * 3);
@@ -2344,7 +2207,6 @@
       animateCore();
     }
 
-    // Boot Application on Window Load
     window.onload = function () {
       renderStructuredSections();
       initHeroWireframeCore();
