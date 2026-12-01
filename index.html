@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devanshu Rawal — Devanshu.dev | Full Stack &amp; WordPress Developer</title>
+  <meta name="description" content="Personal Developer Portfolio of Devanshu Rawal — Full Stack Developer (React.js, Java, Spring Boot, MySQL, MongoDB, Python), Software Developer & Tester, and WordPress & Elementor Web Builder." />
+  <meta property="og:title" content="Devanshu Rawal — Devanshu.dev | Full Stack & WordPress Developer" />
+  <meta property="og:description" content="Explore engineering experience, GitHub projects, 9 verified certifications, 6 LeetCode badges, and connect instantly via WhatsApp." />
+  <meta property="og:type" content="website" />
+
+  <!-- Custom DR SVG Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000' stroke='%23F59E56' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='26' fill='%23F59E56'%3EDR%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Devicon Official Tech Logos -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidianBg: '#000000',
+            surfaceDark: '#0B0B0F',
+            surfaceElevated: '#0D0E12',
+            warmAmber: '#F59E56',
+            warmPeach: '#F29F67',
+            mintTeal: '#5EEAD4',
+            electricCyan: '#22D3EE',
+            whatsappGreen: '#25D366',
+            offWhite: '#F5F3EE',
+            mutedSlate: '#9CA3AF',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --obsidian-bg: #000000;
+      --surface-dark: #0B0B0F;
+      --surface-elevated: #0D0E12;
+      --warm-amber: #F59E56;
+      --warm-peach: #F29F67;
+      --mint-teal: #5EEAD4;
+      --electric-cyan: #22D3EE;
+      --off-white: #F5F3EE;
+      --muted-slate: #9CA3AF;
+      --whatsapp-green: #25D366;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: #000000 !important;
+      overflow-x: hidden;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      background-color: #000000 !important;
+      color: #F5F3EE;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      width: 100%;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-heading {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* =========================================================================
+       FIXED TOP HEADER + SLIDING MAGNETIC ACTIVE-PILL + SCROLL PROGRESS BAR
+       ========================================================================= */
+    #mainHeader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 9995;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #scrollProgressBar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #F59E56 0%, #5EEAD4 55%, #22D3EE 100%);
+      box-shadow: 0 0 12px rgba(94, 234, 212, 0.55);
+      transition: width 0.08s ease-out;
+      z-index: 9997;
+    }
+
+    #navPillContainer {
+      position: relative;
+    }
+
+    #navActivePill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      width: 0;
+      border-radius: 9999px;
+      background: #F59E56;
+      border: 1px solid #F59E56;
+      box-shadow: 0 0 18px rgba(245, 158, 86, 0.32);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+    }
+
+    .nav-link-item {
+      position: relative;
+      z-index: 1;
+      transition: color 0.2s ease, transform 0.18s ease-out;
+    }
+
+    .nav-link-item.active-nav {
+      color: #0B0B0F !important;
+      font-weight: 700;
+    }
+
+    section[id] {
+      scroll-margin-top: 76px;
+    }
+
+    /* Exact Screenshot Display Gradient: Off-White -> Peach-Amber -> Mint-Teal -> Electric Cyan */
+    .obsidian-gradient-text {
+      background: linear-gradient(95deg, #F5F3EE 0%, #F29F67 34%, #5EEAD4 70%, #22D3EE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* =========================================================================
+       3D PERSPECTIVE-TILT ELECTRIC BORDER CARDS (#0B0B0F + TEAL/AMBER GLOW)
+       ========================================================================= */
+    @property --electric-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes spinElectricBorder {
+      0% { --electric-angle: 0deg; }
+      100% { --electric-angle: 360deg; }
+    }
+
+    .electric-card-wrapper {
+      perspective: 1100px;
+    }
+
+    .electric-card {
+      position: relative;
+      border-radius: 1.25rem;
+      background-color: #0B0B0F !important;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .electric-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--electric-angle),
+        rgba(245, 158, 86, 0.42),
+        rgba(94, 234, 212, 0.32),
+        rgba(34, 211, 238, 0.25),
+        rgba(245, 158, 86, 0.42)
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: spinElectricBorder 6s linear infinite;
+      transition: opacity 0.3s ease;
+      opacity: 0.72;
+    }
+
+    .electric-card:hover::before {
+      background: conic-gradient(
+        from var(--electric-angle),
+        #F59E56,
+        #5EEAD4,
+        #22D3EE,
+        #F59E56
+      );
+      opacity: 1;
+    }
+
+    .electric-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        380px circle at var(--mouse-x) var(--mouse-y),
+        rgba(94, 234, 212, 0.11),
+        rgba(245, 158, 86, 0.06) 45%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .electric-card:hover::after {
+      opacity: 1;
+    }
+
+    .electric-card:hover {
+      box-shadow: 0 18px 45px -12px rgba(45, 212, 191, 0.18), 0 0 28px -8px rgba(245, 158, 86, 0.14);
+    }
+
+    /* Deep Emerald-Teal Ambient Radial Glow for Engineering Snapshot Card */
+    .teal-ambient-card {
+      background: radial-gradient(circle at 50% 35%, rgba(45, 212, 191, 0.16) 0%, rgba(13, 14, 18, 0.96) 62%, #0B0B0F 100%) !important;
+    }
+
+    /* Skill Pill Hover Micro-Interaction */
+    .skill-logo-pill {
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .skill-logo-pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(94, 234, 212, 0.6);
+      box-shadow: 0 6px 18px -6px rgba(94, 234, 212, 0.24);
+    }
+
+    /* Floating Orb Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .orb-float-1 { animation: floatSlow 4.5s ease-in-out infinite; }
+    .orb-float-2 { animation: floatSlow 5.4s ease-in-out 0.8s infinite; }
+    .orb-float-3 { animation: floatSlow 4.9s ease-in-out 1.4s infinite; }
+
+    /* =========================================================================
+       FLOATING BOTTOM-RIGHT WHATSAPP CHAT WIDGET
+       ========================================================================= */
+    #whatsappWidgetContainer {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9990;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: auto;
+    }
+
+    @keyframes whatsappPulseRing {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+
+    .whatsapp-fab-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 9999px;
+      background-color: #25D366;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.42), 0 4px 14px rgba(0, 0, 0, 0.85);
+      animation: whatsappPulseRing 2.4s infinite;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .whatsapp-fab-btn:hover {
+      transform: scale(1.07);
+      background-color: #20bd5a;
+    }
+
+    /* Pure Black Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1A1B20;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F59E56;
+    }
+
+    /* Clean White Paper Output When Printing CV Modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #resumePrintableArea,
+      #resumePrintableArea * {
+        visibility: visible;
+      }
+      #resumePrintableArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 20px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-black text-[#F5F3EE] antialiased selection:bg-[#5EEAD4]/25 selection:text-[#F5F3EE]">
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-28 right-6 z-[9999] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-[#0B0B0F] border border-[#5EEAD4]/75 text-[#F5F3EE] px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#5EEAD4] animate-pulse"></span>
+      <span id="toastMessage" class="text-xs sm:text-sm font-medium">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       1. PERMANENTLY FIXED TOP HEADER WITH WARM AMBER ACTIVE PILL
+       ========================================================================= -->
+  <header id="mainHeader">
+    <div id="scrollProgressBar"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Custom DR SVG Monogram Logo + Brand -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-[#0B0B0F] border border-white/15 group-hover:border-[#F59E56] flex items-center justify-center transition-all">
+          <span class="font-mono font-bold text-xs tracking-wider text-[#F5F3EE] group-hover:text-[#F59E56] transition-colors">DR</span>
+        </div>
+        <span class="font-heading font-bold text-base sm:text-lg tracking-tight text-[#F5F3EE]">
+          Devanshu<span class="text-[#F59E56]">.dev</span>
+        </span>
+      </a>
+
+      <!-- Center Pill Navigation with Smooth Sliding Magnetic Warm Amber Active-Pill -->
+      <nav id="navPillContainer" aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 px-2 py-1 rounded-full bg-[#0B0B0F] border border-white/10 text-xs font-medium text-[#9CA3AF]">
+        <div id="navActivePill"></div>
+        <a href="#about-me" data-section="about-me" class="nav-link-item px-3.5 py-1.5 rounded-full hover:text-[#F5F3EE]">About Me</a>
+        <a href="#experience" data-section="experience" class="nav-link-item px-3.5 py-1.5 rounded-full hover:text-[#F5F3EE]">Experience</a>
+        <a href="#projects" data-section="projects" class="nav-link-item px-3.5 py-1.5 rounded-full hover:text-[#F5F3EE]">Projects</a>
+        <a href="#skills" data-section="skills" class="nav-link-item px-3.5 py-1.5 rounded-full hover:text-[#F5F3EE]">Skills</a>
+        <a href="#certifications" data-section="certifications" class="nav-link-item px-3.5 py-1.5 rounded-full hover:text-[#F5F3EE]">Credentials</a>
+        <a href="#contact" data-section="contact" class="nav-link-item px-3.5 py-1.5 rounded-full hover:text-[#F5F3EE]">Contact</a>
+      </nav>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Ctrl + K Command Palette Trigger -->
+        <button
+          onclick="openCommandPalette()"
+          title="Command Palette (Ctrl + K)"
+          class="hidden sm:flex px-3 py-2 rounded-xl text-xs font-mono bg-[#0B0B0F] hover:bg-[#0D0E12] text-[#F5F3EE] border border-white/15 hover:border-[#5EEAD4] transition-all items-center gap-2 cursor-pointer"
+        >
+          <span class="text-[#F59E56]">&gt;_</span>
+          <kbd class="text-[11px] text-[#9CA3AF]">Ctrl+K</kbd>
+        </button>
+
+        <!-- Warm Amber Resume / CV Printable Modal Trigger -->
+        <button
+          onclick="openResumeModal()"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F59E56] hover:bg-[#F7AE70] text-[#0B0B0F] transition-all flex items-center gap-1.5 shadow-[0_0_20px_rgba(245,158,86,0.28)] cursor-pointer"
+        >
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Resume / CV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layer over Solid Pure #000000 Black Background -->
+  <main id="top" class="relative z-[1] pt-20 bg-black">
+    <!-- =========================================================================
+         2. HERO SECTION (HI, I'M DEVANSHU RAWAL + THREE.JS 3D WIREFRAME CORE)
+         ========================================================================= -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Column: Availability Badge, Name, Role Pills, Summary & CTAs (7 Cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0B0B0F] border border-white/10 shadow-[0_0_20px_rgba(94,234,212,0.1)]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E] shadow-[0_0_10px_#22C55E] animate-pulse"></span>
+            <span class="font-mono text-xs font-semibold text-[#F5F3EE] tracking-wider">OPEN TO SDE, FULL-STACK &amp; WORDPRESS ROLES</span>
+          </div>
+
+          <div>
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.65rem] font-extrabold tracking-tight leading-[1.08] text-[#F5F3EE]">
+              Hi, I’m <span class="obsidian-gradient-text">Devanshu Rawal</span>
+            </h1>
+
+            <div class="mt-4 flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#F29F67] font-semibold">
+              Full Stack Developer
+            </span>
+            <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#5EEAD4] font-semibold">
+              WordPress Developer
+            </span>
+            <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#38BDF8] font-semibold">
+              Problem Solver
+            </span>
+          </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#9CA3AF] leading-relaxed max-w-2xl">
+            I engineer scalable, high-performance web applications and modern digital platforms—combining clean frontend interfaces with reliable backend architecture. Whether building custom full-stack software in <strong class="text-[#F5F3EE] font-semibold">React.js, Java, Spring Boot, MySQL, and Python</strong> or shipping fast <strong class="text-[#5EEAD4] font-semibold">WordPress &amp; Elementor</strong> websites, I focus on clean code, rigorous testing, and dependable execution.
+          </p>
+
+          <!-- Social Icon Links -->
+          <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+            <a
+              href="https://github.com/DevanshuRawal"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-full bg-[#0B0B0F] border border-white/10 hover:border-[#F59E56] text-[#F5F3EE] hover:text-[#F59E56] flex items-center gap-2 transition-all"
+            >
+              <i class="fa-brands fa-github text-[#F59E56]"></i>
+              <span>@DevanshuRawal</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/devanshurawal27"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-full bg-[#0B0B0F] border border-white/10 hover:border-[#5EEAD4] text-[#F5F3EE] hover:text-[#5EEAD4] flex items-center gap-2 transition-all"
+            >
+              <i class="fa-brands fa-linkedin-in text-[#5EEAD4]"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="https://leetcode.com/u/DevanshuRawal/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-full bg-[#0B0B0F] border border-white/10 hover:border-[#22D3EE] text-[#F5F3EE] hover:text-[#22D3EE] flex items-center gap-2 transition-all"
+            >
+              <i class="fa-solid fa-code text-[#22D3EE]"></i>
+              <span>LeetCode</span>
+            </a>
+            <button
+              onclick="copyText(PORTFOLIO_DATA.profile.email, 'Email copied: ' + PORTFOLIO_DATA.profile.email)"
+              class="px-3.5 py-2 rounded-full bg-[#0B0B0F] border border-white/10 hover:border-[#F59E56] text-[#F5F3EE] hover:text-[#F59E56] flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <i class="fa-regular fa-envelope text-[#F59E56]"></i>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <!-- Primary CTA Action Buttons -->
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              class="px-5 py-3 rounded-xl bg-[#F59E56] hover:bg-[#F7AE70] text-[#0B0B0F] font-bold text-xs sm:text-sm flex items-center gap-2 transition-all shadow-[0_0_25px_rgba(245,158,86,0.28)]"
+            >
+              <span>View Projects</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+
+            <button
+              onclick="openWhatsAppWidgetAndPreset()"
+              class="px-5 py-3 rounded-xl bg-[#0B0B0F] hover:bg-[#25D366]/15 text-[#25D366] border border-[#25D366]/65 hover:border-[#25D366] font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>WhatsApp Chat</span>
+            </button>
+
+            <button
+              onclick="openResumeModal()"
+              class="px-5 py-3 rounded-xl bg-[#0B0B0F] hover:bg-[#0D0E12] text-[#F5F3EE] border border-white/15 hover:border-[#5EEAD4] font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <i class="fa-regular fa-file-lines text-[#5EEAD4]"></i>
+              <span>Resume / CV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Three.js 3D Wireframe Core on Pitch-Black Container -->
+        <div class="lg:col-span-5">
+          <div id="hero3dContainer" class="relative w-full h-[360px] sm:h-[430px] rounded-3xl bg-black border border-white/10 overflow-hidden shadow-[0_0_55px_rgba(45,212,191,0.14)]">
+            <canvas id="heroPlanetCanvas" class="w-full h-full block"></canvas>
+
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+              <span class="px-3 py-1 rounded-full bg-black/90 border border-white/10 font-mono text-[11px] text-[#F5F3EE] flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#5EEAD4] animate-pulse"></span>
+                <span>3D Wireframe Core • Move Cursor</span>
+              </span>
+            </div>
+
+            <div class="orb-float-1 absolute top-14 right-4 px-3 py-1.5 rounded-xl bg-black/90 border border-[#F59E56]/50 font-mono text-[11px] text-[#F29F67] pointer-events-none">
+              ☕ Java &amp; Spring Boot
+            </div>
+
+            <div class="orb-float-2 absolute bottom-16 left-4 px-3 py-1.5 rounded-xl bg-black/90 border border-[#5EEAD4]/50 font-mono text-[11px] text-[#5EEAD4] pointer-events-none">
+              ⚛ React.js Full-Stack
+            </div>
+
+            <div class="orb-float-3 absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-black/90 border border-[#22D3EE]/50 font-mono text-[11px] text-[#38BDF8] pointer-events-none">
+              🏆 300+ DSA Problems
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. 2-COLUMN ABOUT ME SECTION ('INSIDE MY DEVELOPMENT STUDIO')
+         ========================================================================= -->
+    <section id="about-me" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left Column: Authentic Dual Engineering + WordPress Narrative (7 Cols) -->
+        <div class="lg:col-span-7 electric-card-wrapper">
+          <div class="electric-card p-6 sm:p-10 h-full flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#111216] border border-white/10 mb-5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E] shadow-[0_0_10px_#22C55E]"></span>
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-[#F5F3EE]">ABOUT ME</span>
+              </div>
+
+              <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.15] text-[#F5F3EE]">
+                Inside My <span class="obsidian-gradient-text">Development Studio</span>
+              </h2>
+
+              <p class="mt-5 text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
+                Hello! I’m a <strong class="text-[#F5F3EE] font-semibold">Full Stack Developer &amp; WordPress Web Builder</strong> focused on solid engineering and dependable execution. Whether a project calls for building a custom web application from scratch using <strong class="text-[#F5F3EE] font-semibold">React.js, Java, Spring Boot, MySQL, MongoDB, and Python</strong>, or launching a fast, responsive website with <strong class="text-[#F5F3EE] font-semibold">WordPress and Elementor</strong>, I deliver clean, maintainable solutions that perform seamlessly.
+              </p>
+
+              <p class="mt-3.5 text-sm text-[#9CA3AF] leading-relaxed">
+                My core strengths span developing modular <span class="text-[#F5F3EE] font-semibold">React.js frontends</span>, architecting secure <span class="text-[#F5F3EE] font-semibold">RESTful APIs and optimized relational databases</span>, and building <span class="text-[#F5F3EE] font-semibold">Python &amp; AI data validation pipelines</span>. From rapid no-code websites to scalable full-stack platforms, I focus on turning real-world requirements into reliable, production-ready software.
+              </p>
+
+              <!-- 3 Colored Monospace Keyword Pills -->
+              <div class="mt-6 flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#F29F67]">
+                  Custom Full-Stack Engineering
+                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#5EEAD4]">
+                  WordPress &amp; Elementor Builds
+                </span>
+                <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#38BDF8]">
+                  RESTful APIs &amp; Databases
+                </span>
+              </div>
+            </div>
+
+            <!-- Social Links Row -->
+            <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-4">
+              <a
+                href="https://github.com/DevanshuRawal"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                title="GitHub — github.com/DevanshuRawal"
+                class="w-11 h-11 rounded-full bg-[#111216] border border-white/10 hover:border-[#F59E56] hover:bg-[#F59E56] text-[#F5F3EE] hover:text-[#0B0B0F] flex items-center justify-center text-lg transition-all"
+              >
+                <i class="fa-brands fa-github"></i>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/devanshurawal27"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                title="LinkedIn — linkedin.com/in/devanshurawal27"
+                class="w-11 h-11 rounded-full bg-[#111216] border border-white/10 hover:border-[#5EEAD4] hover:bg-[#5EEAD4] text-[#F5F3EE] hover:text-[#0B0B0F] flex items-center justify-center text-lg transition-all"
+              >
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+
+              <a
+                href="https://leetcode.com/u/DevanshuRawal/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LeetCode Profile"
+                title="LeetCode — leetcode.com/u/DevanshuRawal"
+                class="w-11 h-11 rounded-full bg-[#111216] border border-white/10 hover:border-[#22D3EE] hover:bg-[#22D3EE] text-[#F5F3EE] hover:text-[#0B0B0F] flex items-center justify-center text-base transition-all"
+              >
+                <i class="fa-solid fa-code"></i>
+              </a>
+
+              <button
+                onclick="toggleWhatsAppPopup()"
+                aria-label="WhatsApp Direct"
+                title="WhatsApp Quick-Chat"
+                class="w-11 h-11 rounded-full bg-[#111216] border border-[#25D366]/45 hover:border-[#25D366] hover:bg-[#25D366] text-[#F5F3EE] hover:text-[#0B0B0F] flex items-center justify-center text-lg transition-all cursor-pointer"
+              >
+                <i class="fa-brands fa-whatsapp"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: 3D Perspective-Tilt Teal-Glow Engineering Snapshot Card (5 Cols — NO Portrait Photo/Avatar) -->
+        <div class="lg:col-span-5 electric-card-wrapper">
+          <div class="electric-card teal-ambient-card p-6 sm:p-8 h-full flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#5EEAD4] animate-pulse"></span>
+                  <span class="font-mono text-xs uppercase tracking-wider text-[#9CA3AF]">Engineering Snapshot</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-black/80 border border-[#5EEAD4]/40 font-mono text-[11px] text-[#5EEAD4]">
+                  Production Ready
+                </span>
+              </div>
+
+              <!-- Key Metrics 2x2 Grid -->
+              <div id="aboutMetricsGrid" class="mt-5 grid grid-cols-2 gap-3"></div>
+
+              <!-- Core Engineering Pillars -->
+              <div id="aboutPillarsList" class="mt-5 space-y-2.5"></div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+              <span class="text-[#9CA3AF] flex items-center gap-1.5">
+                <i class="fa-solid fa-location-dot text-[#F59E56]"></i>
+                <span>Jaipur, India • Remote Ready</span>
+              </span>
+              <a href="#contact" class="text-[#5EEAD4] hover:text-[#22D3EE] font-semibold flex items-center gap-1">
+                <span>Hire / Connect</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. INDUSTRIAL EXPERIENCE SECTION (PURE WORK & INTERNSHIP ROLES ONLY)
+         ========================================================================= -->
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#F59E56]">Career Track Record</span>
+        <h2 class="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#F5F3EE]">
+          Industrial <span class="obsidian-gradient-text">Experience</span>
+        </h2>
+      </div>
+
+      <!-- Vertical Timeline Container (Pure Roles & Internships — Projects Separated Below) -->
+      <div id="experienceTimeline" class="relative pl-6 sm:pl-10 border-l-2 border-[#5EEAD4]/25 space-y-8"></div>
+    </section>
+
+    <!-- =========================================================================
+         5. PROJECTS SECTION (LIVE GITHUB REPOSITORIES + FEATURED BUILDS)
+         ========================================================================= -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4]">Featured Engineering Work</span>
+          <h2 class="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#F5F3EE]">
+            <span class="obsidian-gradient-text">Projects</span>
+          </h2>
+          <p id="githubSyncStatus" class="mt-1.5 font-mono text-xs text-[#9CA3AF]">
+            Fetching public repositories from @DevanshuRawal...
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            onclick="fetchGitHubRepositories(true)"
+            class="px-3.5 py-2 rounded-xl text-xs font-mono bg-[#0B0B0F] text-[#F5F3EE] border border-white/15 hover:border-[#5EEAD4] transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <i id="syncIcon" class="fa-solid fa-rotate text-[#5EEAD4]"></i>
+            <span>Sync GitHub</span>
+          </button>
+          <a
+            href="https://github.com/DevanshuRawal?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F59E56] hover:bg-[#F7AE70] text-[#0B0B0F] transition-all flex items-center gap-1.5"
+          >
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Dynamic Language Filter Pills -->
+      <div id="languageFilterBar" class="flex flex-wrap gap-2 mb-8">
+        <button onclick="filterReposByLanguage('ALL', this)" class="repo-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-[#F59E56] text-[#0B0B0F] transition-all cursor-pointer">
+          All Projects
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-[#0B0B0F] border border-white/10 p-6 animate-pulse space-y-4">
+          <div class="h-4 w-28 bg-[#0D0E12] rounded"></div>
+          <div class="h-6 w-3/4 bg-[#0D0E12] rounded"></div>
+          <div class="h-14 w-full bg-[#0D0E12] rounded"></div>
+          <div class="flex gap-2">
+            <div class="h-6 w-16 bg-[#0D0E12] rounded"></div>
+            <div class="h-6 w-20 bg-[#0D0E12] rounded"></div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-[#0B0B0F] border border-white/10 p-6 animate-pulse space-y-4">
+          <div class="h-4 w-28 bg-[#0D0E12] rounded"></div>
+          <div class="h-6 w-2/3 bg-[#0D0E12] rounded"></div>
+          <div class="h-14 w-full bg-[#0D0E12] rounded"></div>
+          <div class="flex gap-2">
+            <div class="h-6 w-16 bg-[#0D0E12] rounded"></div>
+            <div class="h-6 w-20 bg-[#0D0E12] rounded"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. SKILLS SECTION (CATEGORIZED 3D-TILT CARDS WITH OFFICIAL LOGOS)
+         ========================================================================= -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#F59E56]">Technical Arsenal</span>
+        <h2 class="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#F5F3EE]">
+          Skills &amp; <span class="obsidian-gradient-text">Tech Stack</span>
+        </h2>
+      </div>
+
+      <div id="skillsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+      <!-- Core Engineering Foundations Strip -->
+      <div class="mt-6 p-4 rounded-2xl bg-[#0B0B0F] border border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <span class="font-mono text-xs text-[#5EEAD4] uppercase tracking-wider">Core Engineering Foundations:</span>
+        <div id="coreFoundationsContainer" class="flex flex-wrap gap-2 font-mono text-xs text-[#F5F3EE]"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. EDUCATION & CREDENTIALS SECTION (PERCENTAGES, 9 CERTS & 6 LEETCODE BADGES)
+         ========================================================================= -->
+    <section id="certifications" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4]">Academic &amp; Verified Credentials</span>
+        <h2 class="mt-1.5 text-3xl sm:text-4xl font-extrabold text-[#F5F3EE]">
+          Education &amp; <span class="obsidian-gradient-text">Credentials</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Education Column (Exact Percentages Only — Zero University/School Names) -->
+        <div id="educationContainer" class="lg:col-span-5 space-y-4"></div>
+
+        <!-- All 9 Verified Certifications Grid -->
+        <div class="lg:col-span-7">
+          <div class="electric-card-wrapper h-full">
+            <div class="electric-card p-6 sm:p-7 h-full">
+              <h3 class="text-lg font-bold text-[#F5F3EE] mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-certificate text-[#F59E56]"></i>
+                <span id="certificationsHeading">Verified Certifications (9)</span>
+              </h3>
+
+              <div id="certificationsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dedicated LeetCode Achievements & Badges Grid (All 6 Badges) -->
+      <div class="mt-8">
+        <div class="electric-card-wrapper">
+          <div class="electric-card p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+              <div>
+                <h3 class="text-lg font-bold text-[#F5F3EE] flex items-center gap-2">
+                  <i class="fa-solid fa-trophy text-[#F59E56]"></i>
+                  <span>LeetCode Achievements &amp; Daily Coding Challenge Badges (6)</span>
+                </h3>
+                <p class="font-mono text-xs text-[#9CA3AF] mt-0.5">300+ DSA Problems Solved in Java • Verified milestones on @DevanshuRawal</p>
+              </div>
+              <a
+                href="https://leetcode.com/u/DevanshuRawal/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-1.5 rounded-xl bg-black border border-[#5EEAD4]/50 hover:border-[#5EEAD4] font-mono text-xs text-[#5EEAD4] flex items-center gap-2 self-start sm:self-center transition-all"
+              >
+                <span>View LeetCode Profile</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+
+            <div id="leetcodeBadgesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. CONTACT SECTION WITH CONDITIONAL 5-ROLE WHATSAPP INQUIRY CARD
+         ========================================================================= -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-t border-white/10">
+      <div class="electric-card-wrapper">
+        <div class="electric-card p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <!-- Left Recruiter Info & One-Click Email Copy -->
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-[#F59E56]">Direct Recruiter Connect</span>
+              <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-[#F5F3EE]">
+                Let’s Build Scalable <span class="obsidian-gradient-text">Software Together</span>
+              </h2>
+              <p class="mt-4 text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
+                Hiring for a <strong class="text-[#F29F67] font-semibold">Full Stack Developer</strong>, <strong class="text-[#5EEAD4] font-semibold">Software Developer Engineer and Testing</strong>, <strong class="text-[#38BDF8] font-semibold">WordPress Developer</strong>, or <strong class="text-[#F5F3EE] font-semibold">Backend Developer</strong>? Select your role on the right to launch an instant pre-filled WhatsApp message or copy my email in one click.
+              </p>
+
+              <div class="mt-6 space-y-3 text-sm">
+                <div class="flex items-center gap-3 text-[#F5F3EE]">
+                  <span class="w-9 h-9 rounded-xl bg-black border border-white/10 flex items-center justify-center text-[#F59E56]">
+                    <i class="fa-regular fa-envelope"></i>
+                  </span>
+                  <button
+                    onclick="copyText(PORTFOLIO_DATA.profile.email, 'Email copied: ' + PORTFOLIO_DATA.profile.email)"
+                    class="hover:text-[#F59E56] font-mono text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+                  >
+                    <span>devanshurawal27@gmail.com</span>
+                    <span class="px-2 py-0.5 rounded bg-[#111216] border border-white/10 text-[10px] text-[#9CA3AF]">Copy</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-3 text-[#F5F3EE]">
+                  <span class="w-9 h-9 rounded-xl bg-black border border-[#25D366]/45 flex items-center justify-center text-[#25D366]">
+                    <i class="fa-brands fa-whatsapp"></i>
+                  </span>
+                  <a href="https://wa.me/918905937566" target="_blank" rel="noopener noreferrer" class="hover:text-[#25D366] font-mono text-xs sm:text-sm">
+                    +91 89059 37566 (Direct WhatsApp)
+                  </a>
+                </div>
+
+                <div class="flex items-center gap-3 text-[#F5F3EE]">
+                  <span class="w-9 h-9 rounded-xl bg-black border border-white/10 flex items-center justify-center text-[#5EEAD4]">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </span>
+                  <span class="text-xs sm:text-sm">Jaipur, Rajasthan, India • Open to Relocation &amp; Remote</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Card: Send Instant WhatsApp Message (Exact 5-Role Logic) -->
+            <form onsubmit="handleWhatsAppFormSubmit(event)" class="space-y-4 bg-black p-6 rounded-2xl border border-white/10">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-[#F5F3EE] flex items-center gap-2">
+                  <i class="fa-brands fa-whatsapp text-[#25D366]"></i>
+                  <span>Send Instant WhatsApp Message</span>
+                </h3>
+                <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-[#25D366]/10 border border-[#25D366]/40 text-[#25D366]">
+                  wa.me Direct
+                </span>
+              </div>
+
+              <div>
+                <label for="recruiterName" class="block text-xs font-medium text-[#9CA3AF] mb-1.5">Your Name / Company</label>
+                <input
+                  type="text"
+                  id="recruiterName"
+                  required
+                  placeholder="e.g., HR Lead — Tech Solutions"
+                  class="w-full px-4 py-3 rounded-xl bg-[#0B0B0F] border border-white/10 text-sm text-[#F5F3EE] placeholder-[#9CA3AF]/60 focus:outline-none focus:border-[#5EEAD4]"
+                />
+              </div>
+
+              <!-- Role / Inquiry Type Dropdown + Conditional Side-by-Side Custom Role Input -->
+              <div>
+                <label for="recruiterRole" class="block text-xs font-medium text-[#9CA3AF] mb-1.5">Role / Inquiry Type</label>
+                <div id="roleSelectorRow" class="grid grid-cols-1 gap-2.5">
+                  <select
+                    id="recruiterRole"
+                    onchange="applyContactRolePreset(this.value)"
+                    class="w-full px-3.5 py-3 rounded-xl bg-[#0B0B0F] border border-white/10 text-sm text-[#F5F3EE] focus:outline-none focus:border-[#5EEAD4]"
+                  >
+                    <option value="Full Stack Developer">Full Stack Developer</option>
+                    <option value="Software Developer Engineer and Testing">Software Developer Engineer and Testing</option>
+                    <option value="WordPress Developer">WordPress Developer</option>
+                    <option value="Backend Developer">Backend Developer</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <input
+                    type="text"
+                    id="customRoleInput"
+                    placeholder="Type custom role..."
+                    aria-label="Type custom role"
+                    class="hidden w-full px-3.5 py-3 rounded-xl bg-[#0B0B0F] border border-[#F59E56] text-sm text-[#F5F3EE] placeholder-[#9CA3AF]/60 focus:outline-none focus:border-[#F59E56]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="recruiterMsg" class="block text-xs font-medium text-[#9CA3AF] mb-1.5">Message</label>
+                <textarea
+                  id="recruiterMsg"
+                  rows="3"
+                  required
+                  placeholder="Write your custom message here..."
+                  class="w-full px-4 py-3 rounded-xl bg-[#0B0B0F] border border-white/10 text-sm text-[#F5F3EE] placeholder-[#9CA3AF]/60 focus:outline-none focus:border-[#5EEAD4]"
+                >Hi Devanshu, I came across your portfolio and would like to connect regarding a Full Stack Developer opportunity.</textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#0B0B0F] font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(37,211,102,0.28)] cursor-pointer"
+              >
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Send via WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pure #000000 Black Footer -->
+  <footer class="relative z-[1] border-t border-white/10 py-8 bg-black">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
+      <p class="font-mono">© 2026 Devanshu Rawal • Full Stack Developer &amp; Software Engineer</p>
+      <div class="flex items-center gap-5 font-mono">
+        <a href="https://github.com/DevanshuRawal" target="_blank" rel="noopener noreferrer" class="hover:text-[#F59E56] transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/devanshurawal27" target="_blank" rel="noopener noreferrer" class="hover:text-[#5EEAD4] transition-colors">LinkedIn</a>
+        <a href="https://leetcode.com/u/DevanshuRawal/" target="_blank" rel="noopener noreferrer" class="hover:text-[#22D3EE] transition-colors">LeetCode</a>
+        <a href="https://wa.me/918905937566" target="_blank" rel="noopener noreferrer" class="hover:text-[#25D366] transition-colors">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       9. FLOATING BOTTOM-RIGHT WHATSAPP ICON BUTTON & QUICK-CHAT POPOVER
+       ========================================================================= -->
+  <div id="whatsappWidgetContainer">
+    <div id="whatsappPopup" class="hidden mb-3.5 w-80 sm:w-[360px] rounded-2xl bg-[#0B0B0F] border border-[#25D366]/65 shadow-[0_24px_60px_rgba(0,0,0,1)] overflow-hidden">
+      <div class="bg-black border-b border-[#25D366]/35 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-[#25D366] flex items-center justify-center text-white shadow-md">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 448 512" aria-hidden="true">
+              <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-[#F5F3EE]">Devanshu Rawal</p>
+            <p class="text-[11px] font-mono text-[#25D366] flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#25D366] animate-pulse"></span>
+              <span>Online • Direct WhatsApp</span>
+            </p>
+          </div>
+        </div>
+        <button onclick="toggleWhatsAppPopup()" aria-label="Close WhatsApp Chat" class="text-[#9CA3AF] hover:text-[#F5F3EE] p-1 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3 bg-[#0B0B0F]">
+        <p class="text-xs text-[#9CA3AF] leading-relaxed">
+          Select a quick inquiry below to launch <strong class="text-[#25D366]">WhatsApp Chat</strong> immediately:
+        </p>
+
+        <div class="space-y-2">
+          <button
+            onclick="sendQuickWhatsApp('Hi Devanshu, I came across your portfolio and would like to connect regarding a Full Stack Job opportunity involving WhatsApp integration.')"
+            class="w-full text-left px-3 py-2 rounded-xl bg-black hover:bg-[#0D0E12] border border-white/10 hover:border-[#25D366]/65 text-xs text-[#F5F3EE] transition-all flex items-center justify-between cursor-pointer"
+          >
+            <span>⚡ Full Stack Job — WhatsApp Integration</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#25D366]"></i>
+          </button>
+
+          <button
+            onclick="sendQuickWhatsApp(PORTFOLIO_DATA.whatsappPresets['Software Developer Engineer and Testing'])"
+            class="w-full text-left px-3 py-2 rounded-xl bg-black hover:bg-[#0D0E12] border border-white/10 hover:border-[#25D366]/65 text-xs text-[#F5F3EE] transition-all flex items-center justify-between cursor-pointer"
+          >
+            <span>🧪 SDE / Testing Role Inquiry</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#25D366]"></i>
+          </button>
+
+          <button
+            onclick="sendQuickWhatsApp(PORTFOLIO_DATA.whatsappPresets['WordPress Developer'])"
+            class="w-full text-left px-3 py-2 rounded-xl bg-black hover:bg-[#0D0E12] border border-white/10 hover:border-[#25D366]/65 text-xs text-[#F5F3EE] transition-all flex items-center justify-between cursor-pointer"
+          >
+            <span>🌐 WordPress &amp; Elementor Project</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#25D366]"></i>
+          </button>
+        </div>
+
+        <form onsubmit="handlePopupCustomWhatsApp(event)" class="pt-2 border-t border-white/10 space-y-2">
+          <input
+            type="text"
+            id="popupWhatsAppInput"
+            placeholder="Write a custom message..."
+            class="w-full px-3 py-2 rounded-xl bg-black border border-white/10 text-xs text-[#F5F3EE] placeholder-[#9CA3AF]/60 focus:outline-none focus:border-[#25D366]"
+          />
+          <button
+            type="submit"
+            class="w-full py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#0B0B0F] font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+          >
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>Open WhatsApp Chat</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <button
+      onclick="toggleWhatsAppPopup()"
+      aria-label="Open WhatsApp Chat"
+      title="Chat on WhatsApp"
+      class="whatsapp-fab-btn"
+    >
+      <svg class="w-8 h-8 fill-current text-white" viewBox="0 0 448 512" aria-hidden="true">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+      <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#F59E56] border-2 border-black text-[#0B0B0F] font-mono text-[10px] font-extrabold flex items-center justify-center shadow">
+        1
+      </span>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       CTRL + K / CMD + K COMMAND PALETTE MODAL
+       ========================================================================= -->
+  <div id="commandPaletteModal" class="fixed inset-0 z-[10000] hidden items-start justify-center pt-20 p-4 bg-black/95">
+    <div class="bg-[#0B0B0F] border border-white/15 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="px-4 py-3.5 border-b border-white/10 flex items-center gap-3">
+        <i class="fa-solid fa-magnifying-glass text-[#5EEAD4] text-sm"></i>
+        <input
+          type="text"
+          id="commandSearchInput"
+          oninput="filterCommands(this.value)"
+          placeholder="Type a command (WhatsApp, Resume, Experience, Projects, Skills)..."
+          class="w-full bg-transparent text-sm text-[#F5F3EE] placeholder-[#9CA3AF]/60 focus:outline-none"
+        />
+        <button onclick="closeCommandPalette()" class="px-2 py-0.5 rounded bg-black border border-white/10 font-mono text-[10px] text-[#9CA3AF] cursor-pointer">
+          ESC
+        </button>
+      </div>
+      <div id="commandList" class="max-h-80 overflow-y-auto p-2 space-y-1 bg-[#0B0B0F]"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PROJECT DETAILS MODAL
+       ========================================================================= -->
+  <div id="projectModal" class="fixed inset-0 z-[10000] hidden items-center justify-center p-4 bg-black/95">
+    <div class="bg-[#0B0B0F] border border-white/15 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalRole" class="font-mono text-xs uppercase tracking-wider text-[#5EEAD4]">Project Details</span>
+          <h3 id="modalTitle" class="mt-1 text-2xl font-bold text-[#F5F3EE]">Project Name</h3>
+        </div>
+        <button onclick="closeProjectModal()" class="p-2 rounded-xl bg-black border border-white/10 text-[#9CA3AF] hover:text-[#F5F3EE] cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="modalTags" class="mt-4 flex flex-wrap gap-2"></div>
+
+      <div class="mt-6 space-y-5 text-sm text-[#9CA3AF] leading-relaxed">
+        <div>
+          <h4 class="font-semibold text-[#F5F3EE] mb-1">Overview &amp; Description</h4>
+          <p id="modalProblem"></p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-[#F5F3EE] mb-1">Technical Implementation</h4>
+          <p id="modalArchitecture"></p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-[#F5F3EE] mb-1">Project Metrics &amp; Highlights</h4>
+          <ul id="modalHighlights" class="list-disc list-inside space-y-1.5"></ul>
+        </div>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
+        <a id="modalLiveDemoLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2.5 rounded-xl bg-[#0D0E12] border border-[#5EEAD4]/50 hover:border-[#5EEAD4] text-[#5EEAD4] font-bold text-xs items-center gap-2">
+          <span>Live Demo</span>
+          <i class="fa-solid fa-globe"></i>
+        </a>
+        <a id="modalExternalLink" href="https://github.com/DevanshuRawal" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#F59E56] hover:bg-[#F7AE70] text-[#0B0B0F] font-bold text-xs flex items-center gap-2">
+          <i class="fa-brands fa-github"></i>
+          <span>Open Source Code</span>
+        </a>
+        <button onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl bg-black text-[#F5F3EE] border border-white/10 text-xs font-medium cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PRINTABLE RESUME / CV PREVIEW MODAL (ZERO UNIVERSITY OR SCHOOL NAMES)
+       ========================================================================= -->
+  <div id="resumeModal" class="fixed inset-0 z-[10000] hidden items-center justify-center p-4 bg-black/95">
+    <div class="bg-[#0B0B0F] border border-white/15 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="no-print sticky top-0 z-10 bg-black px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <span class="font-mono text-xs text-[#5EEAD4]">Official Curriculum Vitae — Devanshu Rawal</span>
+        <div class="flex items-center gap-2.5">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#F59E56] hover:bg-[#F7AE70] text-[#0B0B0F] font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-print"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+          <button onclick="closeResumeModal()" class="p-2 rounded-xl bg-[#0B0B0F] border border-white/10 text-[#9CA3AF] hover:text-[#F5F3EE] cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="resumePrintableArea" class="p-6 sm:p-10 bg-[#0B0B0F] text-[#F5F3EE] space-y-6 text-xs sm:text-sm">
+        <div class="border-b border-white/15 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#F5F3EE]">DEVANSHU RAWAL</h2>
+            <p class="font-mono text-xs text-[#F59E56] mt-1">Full Stack Developer • Software Developer &amp; Tester • WordPress Developer</p>
+          </div>
+          <div class="font-mono text-[11px] text-[#9CA3AF] space-y-1 sm:text-right">
+            <p>Jaipur, Rajasthan, India</p>
+            <p>+91 89059 37566 | devanshurawal27@gmail.com</p>
+            <p>github.com/DevanshuRawal | linkedin.com/in/devanshurawal27</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] font-bold mb-2">Objective &amp; Summary</h3>
+          <p class="text-[#9CA3AF] leading-relaxed">
+            Computer Science graduate with a strong foundation in full-stack development, data structures, and problem-solving. Experienced in React.js, Java, Spring Boot, Python, SQL, MySQL, MongoDB, WordPress/Elementor, RESTful APIs, SDLC/STLC, and AI data validation pipelines.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] font-bold mb-2">Technical Skills</h3>
+          <p class="text-[#9CA3AF] leading-relaxed">
+            <strong class="text-[#F5F3EE]">Programming:</strong> Java, JavaScript, Python, C, SQL<br />
+            <strong class="text-[#F5F3EE]">Web Technologies:</strong> React.js, HTML5, CSS3, Spring Boot, REST APIs, Bootstrap, WordPress, Elementor<br />
+            <strong class="text-[#F5F3EE]">Databases &amp; Tools:</strong> MySQL, MongoDB, Git, GitHub, Postman, VS Code, IntelliJ IDEA, Eclipse, Maven, XAMPP<br />
+            <strong class="text-[#F5F3EE]">Data Analytics &amp; Core Concepts:</strong> Data Preprocessing, Data Validation, Model Evaluation, Anomaly Detection, Excel, DSA, OOP, DBMS, SDLC, STLC, Cloud Computing (AWS Basics)
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] font-bold mb-2">Industrial Experience</h3>
+          <div class="space-y-3 text-[#9CA3AF]">
+            <div>
+              <div class="flex justify-between font-bold text-[#F5F3EE]">
+                <span>Full Stack Engineer Intern — Indoria Technologies Pvt. Ltd. (Maharashtra, India)</span>
+                <span class="font-mono text-xs text-[#9CA3AF]">August 2026 – Present</span>
+              </div>
+              <p class="mt-0.5">Owned end-to-end SDLC and STLC to design, build, and deploy React.js/HTML5/CSS3 frontend modules, Java &amp; Spring Boot RESTful APIs/microservices, indexed MySQL database schemas, automated backend data pipelines, and Postman/GitHub release workflows.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-[#F5F3EE]">
+                <span>Stock Research Analyst — The Trading Fox (Jaipur, Hybrid)</span>
+                <span class="font-mono text-xs text-[#9CA3AF]">Apr 2026 – Jun 2026</span>
+              </div>
+              <p class="mt-0.5">Analyzed extensive financial datasets, equity price action, and technical momentum indicators; developed disciplined risk-management frameworks, quantitative entry/exit models, and structured analytical reports.</p>
+            </div>
+            <div>
+              <div class="flex justify-between font-bold text-[#F5F3EE]">
+                <span>AI Intern — VertexPlus Technologies Ltd. (Client: Nokia • Jaipur, Hybrid)</span>
+                <span class="font-mono text-xs text-[#9CA3AF]">Apr 2025 – Jun 2025</span>
+              </div>
+              <p class="mt-0.5">Collaborated in a 20-member team on an AI-based object detection system for pole validation for client Nokia, performing large-scale data preprocessing, annotation, anomaly correction, model training evaluation, and AI pipeline deployment.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] font-bold mb-2">Featured Projects</h3>
+          <p class="text-[#9CA3AF] leading-relaxed">
+            • <strong class="text-[#F5F3EE]">AI-Powered Job Portal (Web Application):</strong> Full-stack recruitment platform with React.js, Java, Spring Boot, MySQL, and REST APIs featuring AI-driven resume parsing and automated candidate-job matching.<br />
+            • <strong class="text-[#F5F3EE]">Student Result Management System:</strong> Java, Spring Boot, MySQL, REST API, JDBC, and Git academic portal automating student records, marks, and grade calculations.<br />
+            • <strong class="text-[#F5F3EE]">Inventory Management System &amp; ATM Management System:</strong> Java, Spring Boot, MySQL, and JDBC systems for real-time stock/low-stock tracking and secure banking transaction workflows.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-widest text-[#5EEAD4] font-bold mb-2">Education &amp; Credentials</h3>
+          <p class="text-[#9CA3AF] leading-relaxed">
+            • <strong class="text-[#F5F3EE]">B.Tech in Computer Science &amp; Engineering (2022–2026)</strong> — Percentage: 71%<br />
+            • <strong class="text-[#F5F3EE]">Senior Secondary / Class XII (2020–2021)</strong> — Percentage: 91% | <strong class="text-[#F5F3EE]">Secondary / Class X (2018–2019)</strong> — Percentage: 69%<br />
+            • <strong class="text-[#F5F3EE]">Certifications (9):</strong> Software Engineer (HackerRank), Frontend Developer React (HackerRank), 160 Days of Problem Solving (GeeksforGeeks), AWS Academy Cloud Architecting (AWS), Technology Job Simulation (Deloitte Australia), Data Analytics (Deloitte Australia), GenAI Powered Data Analytics (Tata), AU Project Finance (White &amp; Case), SQL Basic (HackerRank).<br />
+            • <strong class="text-[#F5F3EE]">LeetCode Achievements (6):</strong> 100 Days Badge, 50 Days Badge, Daily Coding Challenge Monthly Badges (Aug–Nov) • 300+ DSA Problems Solved in Java.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       COMPLETE PORTFOLIO DATA & INTERACTIVE APPLICATION ENGINE
+       ========================================================================= -->
+  <script>
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: 'Devanshu Rawal',
+        brand: 'Devanshu.dev',
+        email: 'devanshurawal27@gmail.com',
+        whatsappNumber: '918905937566',
+        phoneDisplay: '+91 89059 37566',
+        location: 'Jaipur, Rajasthan, India',
+        githubUsername: 'DevanshuRawal',
+        githubUrl: 'https://github.com/DevanshuRawal',
+        linkedinUrl: 'https://www.linkedin.com/in/devanshurawal27',
+        leetcodeUrl: 'https://leetcode.com/u/DevanshuRawal/'
+      },
+
+      excludedGitHubRepos: [
+        'devanshurawal.github.io',
+        'devanshurawal'
+      ],
+
+      aboutSnapshot: {
+        metrics: [
+          { label: 'EDUCATION', value: "B.Tech CSE '26", sub: 'Computer Science & Eng.', colorClass: 'text-[#F29F67]' },
+          { label: 'PROBLEM SOLVING', value: '300+ DSA', sub: 'Solved in Java • LeetCode', colorClass: 'text-[#5EEAD4]' },
+          { label: 'CREDENTIALS', value: '9 Verified Certs', sub: 'HackerRank, AWS, Deloitte, Tata', colorClass: 'text-[#38BDF8]' },
+          { label: 'EXPERIENCE', value: '3 Internships', sub: 'Full-Stack, AI & Analytics', colorClass: 'text-[#F5F3EE]' }
+        ],
+        pillars: [
+          {
+            title: 'Full-Stack Web Engineering',
+            stack: 'React • Spring Boot • MySQL',
+            icon: 'fa-solid fa-layer-group text-[#F29F67] text-xs'
+          },
+          {
+            title: 'WordPress & Elementor Platforms',
+            stack: 'Custom CSS • SEO / AEO',
+            icon: 'fa-brands fa-wordpress text-[#5EEAD4] text-xs'
+          },
+          {
+            title: 'AI Model Validation & QA Testing',
+            stack: 'Python • SDLC / STLC • APIs',
+            icon: 'fa-solid fa-vial-circle-check text-[#38BDF8] text-xs'
+          }
+        ]
+      },
+
+      // Exact 3 Industrial Experience Roles from Cv.pdf (No Projects Here)
+      experience: [
+        {
+          roleTitle: 'Full Stack Engineer Intern',
+          company: 'Indoria Technologies Pvt. Ltd. • Maharashtra, India',
+          badge: 'Current Role',
+          period: 'August 2026 – Present',
+          dotColor: 'bg-[#F59E56] shadow-[0_0_14px_#F59E56]',
+          accentClass: 'text-[#F29F67]',
+          bullets: [
+            'Served as a key Full Stack Developer, taking end-to-end ownership of the <strong class="text-[#F5F3EE]">SDLC and STLC</strong> to design, build, and deploy production-ready web application modules.',
+            'Collaborated closely with cross-functional team members, translating business requirements into scalable UI/UX designs and high-performance backend architectures.',
+            'Engineered responsive, dynamic frontend interfaces from scratch using <strong class="text-[#F5F3EE]">React.js, HTML5, and CSS3</strong>, ensuring clean component modularity and cross-browser responsiveness.',
+            'Architected robust backend microservices and <strong class="text-[#F5F3EE]">RESTful APIs</strong> using <strong class="text-[#F5F3EE]">Java and Spring Boot</strong>, streamlining client-server communication and payload delivery.',
+            'Designed and optimized relational database schemas in <strong class="text-[#F5F3EE]">MySQL</strong>, implementing indexing and complex SQL queries that reduced latency and maintained strict data integrity.',
+            'Automated routine backend data pipelines and integration workflows, cutting down manual maintenance tasks and significantly improving system availability.',
+            'Utilized <strong class="text-[#F5F3EE]">Git, GitHub, and Postman</strong> for version control, collaborative code reviews, thorough API endpoint testing, and agile issue tracking throughout the release lifecycle.'
+          ]
+        },
+        {
+          roleTitle: 'Stock Research Analyst',
+          company: 'The Trading Fox • Jaipur (Hybrid)',
+          badge: 'Internship',
+          period: 'Apr 2026 – Jun 2026',
+          dotColor: 'bg-[#5EEAD4] shadow-[0_0_14px_#5EEAD4]',
+          accentClass: 'text-[#5EEAD4]',
+          bullets: [
+            'Analyzed extensive <strong class="text-[#F5F3EE]">financial datasets, equity price action, and technical momentum indicators</strong> to identify actionable market patterns and investment setups.',
+            'Developed disciplined <strong class="text-[#F5F3EE]">risk-management frameworks and quantitative entry/exit models</strong>, enhancing consistent risk-to-reward performance across volatile conditions.',
+            'Synthesized raw market data into structured analytical reports, delivering data-backed insights to guide execution strategies and portfolio management.'
+          ]
+        },
+        {
+          roleTitle: 'AI Intern (Client: Nokia)',
+          company: 'VertexPlus Technologies Ltd. • Jaipur (Hybrid)',
+          badge: 'Internship',
+          period: 'Apr 2025 – Jun 2025',
+          dotColor: 'bg-[#22D3EE] shadow-[0_0_14px_#22D3EE]',
+          accentClass: 'text-[#38BDF8]',
+          bullets: [
+            'Worked on an <strong class="text-[#F5F3EE]">AI-based object detection system for pole validation for client Nokia</strong>, collaborating effectively within a 20-member team.',
+            'Trained AI models by rigorously analyzing, evaluating, and manually correcting output anomalies to optimize detection accuracy and performance.',
+            'Performed large-scale <strong class="text-[#F5F3EE]">data preprocessing, annotation, and validation</strong> for model training.',
+            'Contributed to AI pipeline development and gained hands-on experience with real-world AI deployment workflows.'
+          ]
+        }
+      ],
+
+      // Exact Personal & Academic Projects from Cv.pdf
+      fallbackProjects: [
+        {
+          id: 'cv-ai-job-portal',
+          name: 'AI-Powered Job Portal — Web Application',
+          language: 'Java',
+          stars: 16,
+          forks: 5,
+          updatedAt: '2026',
+          htmlUrl: 'https://github.com/DevanshuRawal',
+          homepage: '',
+          description: 'Full-stack recruitment platform built with React.js, Java, Spring Boot, MySQL, and REST APIs integrating AI-driven resume parsing and automated candidate-job matching.',
+          architecture: 'React.js modular frontend connected to Spring Boot RESTful microservices and normalized MySQL applicant tracking schemas.',
+          highlights: [
+            'AI-driven resume parsing and automated candidate-job matching algorithms',
+            'Secure RESTful APIs with dynamic multi-criteria search filtering and high-volume applicant tracking'
+          ],
+          tags: ['React.js', 'Java', 'Spring Boot', 'MySQL', 'REST APIs']
+        },
+        {
+          id: 'cv-student-result',
+          name: 'Student Result Management System',
+          language: 'Java',
+          stars: 12,
+          forks: 4,
+          updatedAt: '2026',
+          htmlUrl: 'https://github.com/DevanshuRawal',
+          homepage: '',
+          description: 'Database-driven academic portal using Java, Spring Boot, MySQL, REST API, and JDBC to automate student records, subject marks, and grade calculations.',
+          architecture: 'Spring Boot & JDBC persistence layer with structured relational tables and full CRUD service endpoints.',
+          highlights: [
+            'Automated student records, subject marks, and grade calculation workflows',
+            'Complete CRUD functionalities with optimized Spring Boot & JDBC backend logic'
+          ],
+          tags: ['Java', 'Spring Boot', 'MySQL', 'REST API', 'JDBC', 'Git']
+        },
+        {
+          id: 'cv-inventory-mgmt',
+          name: 'Inventory Management System',
+          language: 'Java',
+          stars: 11,
+          forks: 3,
+          updatedAt: '2026',
+          htmlUrl: 'https://github.com/DevanshuRawal',
+          homepage: '',
+          description: 'Inventory control system built with Java, Spring Boot, MySQL, REST API, and JDBC to manage product cataloging, real-time stock tracking, and automated low-stock alerts.',
+          architecture: 'Relational database architecture with optimized JDBC queries for high-speed transactional stock updates.',
+          highlights: [
+            'Real-time stock tracking, product cataloging, and automated low-stock monitoring',
+            'Optimized relational database queries using JDBC for fast CRUD performance'
+          ],
+          tags: ['Java', 'Spring Boot', 'MySQL', 'REST API', 'JDBC', 'Git']
+        },
+        {
+          id: 'cv-atm-mgmt',
+          name: 'ATM Management System',
+          language: 'Java',
+          stars: 10,
+          forks: 3,
+          updatedAt: '2025',
+          htmlUrl: 'https://github.com/DevanshuRawal',
+          homepage: '',
+          description: 'Secure Java-based ATM transaction simulator integrated with MySQL and JDBC for real-time account management, authentication, and mini-statement generation.',
+          architecture: 'Object-oriented Java banking workflow engine backed by transactional MySQL account tables via JDBC.',
+          highlights: [
+            'Secure user authentication, cash withdrawal/deposit, and balance inquiries',
+            'Automated mini-statement generation with real-time MySQL persistence'
+          ],
+          tags: ['Java', 'MySQL', 'JDBC', 'OOP']
+        }
+      ],
+
+      // Categorized Skills from Cv.pdf with Official SVG/CDN Logos
+      skills: [
+        {
+          category: 'Programming & Databases',
+          subtitle: 'Core Languages & Persistence Engines',
+          iconHtml: '<i class="fa-solid fa-code"></i>',
+          iconBorder: 'border-[#F59E56]/50 text-[#F59E56]',
+          items: [
+            { name: 'Java', logoHtml: '<i class="devicon-java-plain colored text-xl"></i>' },
+            { name: 'JavaScript', logoHtml: '<i class="devicon-javascript-plain colored text-xl"></i>' },
+            { name: 'Python', logoHtml: '<i class="devicon-python-plain colored text-xl"></i>' },
+            { name: 'C', logoHtml: '<i class="devicon-c-plain colored text-xl"></i>' },
+            { name: 'SQL', logoHtml: '<i class="devicon-azuresqldatabase-plain colored text-xl"></i>' },
+            { name: 'MySQL', logoHtml: '<i class="devicon-mysql-original colored text-xl"></i>' },
+            { name: 'MongoDB', logoHtml: '<i class="devicon-mongodb-plain colored text-xl"></i>' }
+          ]
+        },
+        {
+          category: 'Web Technologies & CMS',
+          subtitle: 'Full-Stack Frameworks & No-Code Builders',
+          iconHtml: '<i class="fa-solid fa-layer-group"></i>',
+          iconBorder: 'border-[#5EEAD4]/50 text-[#5EEAD4]',
+          items: [
+            { name: 'React.js', logoHtml: '<i class="devicon-react-original colored text-xl"></i>' },
+            { name: 'Spring Boot', logoHtml: '<i class="devicon-spring-original colored text-xl"></i>' },
+            { name: 'HTML5', logoHtml: '<i class="devicon-html5-plain colored text-xl"></i>' },
+            { name: 'CSS3', logoHtml: '<i class="devicon-css3-plain colored text-xl"></i>' },
+            { name: 'Bootstrap', logoHtml: '<i class="devicon-bootstrap-plain colored text-xl"></i>' },
+            { name: 'REST APIs', logoHtml: '<i class="fa-solid fa-plug text-[#5EEAD4] text-lg"></i>' },
+            { name: 'WordPress', logoHtml: '<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-plain.svg" alt="WordPress" class="w-5 h-5 invert" />' },
+            { name: 'Elementor', logoHtml: '<i class="fa-brands fa-elementor text-[#F59E56] text-lg"></i>' }
+          ]
+        },
+        {
+          category: 'Tools & Developer Platforms',
+          subtitle: 'IDEs, API Testing & Version Control',
+          iconHtml: '<i class="fa-solid fa-screwdriver-wrench"></i>',
+          iconBorder: 'border-[#22D3EE]/50 text-[#38BDF8]',
+          items: [
+            { name: 'Git', logoHtml: '<i class="devicon-git-plain colored text-xl"></i>' },
+            { name: 'GitHub', logoHtml: '<i class="devicon-github-original text-white text-xl"></i>' },
+            { name: 'Postman', logoHtml: '<i class="devicon-postman-plain colored text-xl"></i>' },
+            { name: 'VS Code', logoHtml: '<i class="devicon-vscode-plain colored text-xl"></i>' },
+            { name: 'IntelliJ IDEA', logoHtml: '<i class="devicon-intellij-plain colored text-xl"></i>' },
+            { name: 'Eclipse', logoHtml: '<i class="devicon-eclipse-plain colored text-xl"></i>' },
+            { name: 'Maven', logoHtml: '<i class="devicon-maven-plain colored text-xl"></i>' },
+            { name: 'XAMPP', logoHtml: '<i class="fa-solid fa-server text-[#F29F67] text-lg"></i>' }
+          ]
+        },
+        {
+          category: 'Data Analytics & AI Validation',
+          subtitle: 'Model Evaluation & Anomaly Detection',
+          iconHtml: '<i class="fa-solid fa-chart-line"></i>',
+          iconBorder: 'border-[#F29F67]/50 text-[#F29F67]',
+          items: [
+            { name: 'Data Preprocessing', logoHtml: '<i class="fa-solid fa-filter text-[#5EEAD4] text-base"></i>' },
+            { name: 'Data Validation', logoHtml: '<i class="fa-solid fa-check-double text-[#22D3EE] text-base"></i>' },
+            { name: 'Model Evaluation', logoHtml: '<i class="fa-solid fa-brain text-[#F29F67] text-base"></i>' },
+            { name: 'Anomaly Detection', logoHtml: '<i class="fa-solid fa-magnifying-glass-chart text-[#F59E56] text-base"></i>' },
+            { name: 'Excel', logoHtml: '<i class="fa-solid fa-file-excel text-[#25D366] text-base"></i>' }
+          ]
+        }
+      ],
+
+      coreFoundations: [
+        { label: 'Data Structures & Algorithms (Java)', icon: 'fa-solid fa-sitemap text-[#F59E56] text-[11px]' },
+        { label: 'Object-Oriented Programming (OOP)', icon: 'fa-solid fa-cubes text-[#5EEAD4] text-[11px]' },
+        { label: 'DBMS & Relational Indexing', icon: 'fa-solid fa-database text-[#38BDF8] text-[11px]' },
+        { label: 'SDLC & STLC Lifecycle', icon: 'fa-solid fa-vial-circle-check text-[#F29F67] text-[11px]' },
+        { label: 'Cloud Computing (AWS Basics)', icon: 'fa-brands fa-aws text-[#F59E56] text-[12px]' }
+      ],
+
+      // Education — Exact Percentages Only (Zero University or School Names)
+      education: [
+        {
+          period: '2022 – 2026',
+          score: '71%',
+          degree: 'B.Tech in Computer Science & Engineering',
+          periodColor: 'text-[#F29F67]',
+          badgeStyle: 'border-[#F59E56]/60 text-[#F29F67]',
+          largeTitle: true
+        },
+        {
+          period: '2020 – 2021',
+          score: '91%',
+          degree: 'Senior Secondary (Class XII)',
+          periodColor: 'text-[#5EEAD4]',
+          badgeStyle: 'border-[#5EEAD4]/50 text-[#5EEAD4]',
+          largeTitle: false
+        },
+        {
+          period: '2018 – 2019',
+          score: '69%',
+          degree: 'Secondary (Class X)',
+          periodColor: 'text-[#38BDF8]',
+          badgeStyle: 'border-[#22D3EE]/50 text-[#38BDF8]',
+          largeTitle: false
+        }
+      ],
+
+      // Exact 9 Verified Certifications from Cv.pdf
+      certifications: [
+        { title: 'Software Engineer', issuer: 'HackerRank (2026)', iconHtml: '<i class="fa-brands fa-hackerrank text-[#5EEAD4] text-sm mt-0.5"></i>' },
+        { title: 'Frontend Developer (React)', issuer: 'HackerRank (2026)', iconHtml: '<i class="devicon-react-original colored text-sm mt-0.5"></i>' },
+        { title: '160 Days of Problem Solving', issuer: 'GeeksforGeeks (2026)', iconHtml: '<i class="fa-solid fa-code text-[#F29F67] text-sm mt-0.5"></i>' },
+        { title: 'AWS Academy Cloud Architecting', issuer: 'AWS (2025)', iconHtml: '<i class="fa-brands fa-aws text-[#F59E56] text-sm mt-0.5"></i>' },
+        { title: 'Technology Job Simulation', issuer: 'Deloitte Australia (2026)', iconHtml: '<i class="fa-solid fa-briefcase text-[#38BDF8] text-sm mt-0.5"></i>' },
+        { title: 'Data Analytics', issuer: 'Deloitte Australia (2026)', iconHtml: '<i class="fa-solid fa-chart-pie text-[#5EEAD4] text-sm mt-0.5"></i>' },
+        { title: 'GenAI Powered Data Analytics', issuer: 'Tata (2026)', iconHtml: '<i class="fa-solid fa-microchip text-[#F29F67] text-sm mt-0.5"></i>' },
+        { title: 'AU Project Finance', issuer: 'White & Case (2026)', iconHtml: '<i class="fa-solid fa-scale-balanced text-[#38BDF8] text-sm mt-0.5"></i>' },
+        { title: 'SQL (Basic)', issuer: 'HackerRank', iconHtml: '<i class="devicon-mysql-original colored text-sm mt-0.5"></i>', fullSpan: true }
+      ],
+
+      // All 6 LeetCode Achievements & Daily Coding Challenge Badges
+      leetcodeBadges: [
+        { tag: 'Milestone Badge', title: '100 Days Badge', subtitle: 'LeetCode • 100-Day Streak', icon: 'fa-solid fa-gem text-[#F59E56] text-xl', border: 'border-[#F59E56]/45', iconBorder: 'border-[#F59E56]/60', tagColor: 'text-[#F29F67]' },
+        { tag: 'Milestone Badge', title: '50 Days Badge', subtitle: 'LeetCode • 50-Day Streak (2026)', icon: 'fa-solid fa-shield-halved text-[#5EEAD4] text-xl', border: 'border-[#5EEAD4]/35', iconBorder: 'border-[#5EEAD4]/55', tagColor: 'text-[#5EEAD4]' },
+        { tag: 'Monthly Challenge', title: 'August Daily Coding Challenge', subtitle: 'LeetCode • August DCC (2026)', icon: 'fa-solid fa-award text-[#38BDF8] text-xl', border: 'border-[#22D3EE]/35', iconBorder: 'border-[#22D3EE]/55', tagColor: 'text-[#38BDF8]' },
+        { tag: 'Monthly Challenge', title: 'September Daily Coding Challenge', subtitle: 'LeetCode • Monthly Consistency', icon: 'fa-solid fa-award text-[#5EEAD4] text-xl', border: 'border-[#5EEAD4]/35', iconBorder: 'border-[#5EEAD4]/55', tagColor: 'text-[#5EEAD4]' },
+        { tag: 'Monthly Challenge', title: 'October Daily Coding Challenge', subtitle: 'LeetCode • Monthly Consistency', icon: 'fa-solid fa-award text-[#F29F67] text-xl', border: 'border-[#F59E56]/35', iconBorder: 'border-[#F59E56]/55', tagColor: 'text-[#F29F67]' },
+        { tag: 'Problem Solving', title: '300+ DSA Problems in Java', subtitle: 'LeetCode • November Challenge & Core DSA', icon: 'fa-solid fa-code text-[#38BDF8] text-xl', border: 'border-[#22D3EE]/35', iconBorder: 'border-[#22D3EE]/55', tagColor: 'text-[#38BDF8]' }
+      ],
+
+      whatsappPresets: {
+        'Full Stack Developer': 'Hi Devanshu, I came across your portfolio and would like to connect regarding a Full Stack Developer opportunity.',
+        'Software Developer Engineer and Testing': 'Hi Devanshu, I came across your portfolio and would like to connect regarding a Software Developer Engineer and Testing opportunity.',
+        'WordPress Developer': 'Hi Devanshu, I came across your portfolio and would like to connect regarding a WordPress Developer opportunity.',
+        'Backend Developer': 'Hi Devanshu, I came across your portfolio and would like to connect regarding a Backend Developer opportunity.'
+      }
+    };
+
+    const GITHUB_USERNAME = PORTFOLIO_DATA.profile.githubUsername;
+    const WHATSAPP_NUMBER = PORTFOLIO_DATA.profile.whatsappNumber;
+    const EXCLUDED_REPO_NAMES = new Set(PORTFOLIO_DATA.excludedGitHubRepos);
+
+    let displayedRepos = [...PORTFOLIO_DATA.fallbackProjects];
+
+    function renderStructuredSections() {
+      // 1. About Me Metrics & Pillars
+      const metricsEl = document.getElementById('aboutMetricsGrid');
+      if (metricsEl) {
+        metricsEl.innerHTML = PORTFOLIO_DATA.aboutSnapshot.metrics.map(m => `
+          <div class="p-4 rounded-2xl bg-black/85 border border-white/[0.08]">
+            <span class="font-mono text-[11px] text-[#9CA3AF]">${m.label}</span>
+            <p class="mt-1 text-xl sm:text-2xl font-extrabold ${m.colorClass}">${m.value}</p>
+            <p class="mt-0.5 font-mono text-[10px] text-[#9CA3AF]/80">${m.sub}</p>
+          </div>
+        `).join('');
+      }
+
+      const pillarsEl = document.getElementById('aboutPillarsList');
+      if (pillarsEl) {
+        pillarsEl.innerHTML = `
+          <p class="font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF]">Core Engineering Pillars</p>
+          ${PORTFOLIO_DATA.aboutSnapshot.pillars.map(p => `
+            <div class="p-3 rounded-xl bg-black/85 border border-white/[0.08] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <i class="${p.icon}"></i>
+                <span class="text-xs font-semibold text-[#F5F3EE]">${p.title}</span>
+              </div>
+              <span class="font-mono text-[11px] text-[#9CA3AF]">${p.stack}</span>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      // 2. Industrial Experience Vertical Timeline (Pure Roles & Internships)
+      const timelineEl = document.getElementById('experienceTimeline');
+      if (timelineEl) {
+        timelineEl.innerHTML = PORTFOLIO_DATA.experience.map(item => `
+          <div class="relative">
+            <span class="absolute -left-[31px] sm:-left-[47px] top-6 w-3.5 h-3.5 rounded-full ${item.dotColor} ring-4 ring-black"></span>
+
+            <div class="electric-card-wrapper">
+              <article class="electric-card p-6 sm:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/[0.08]">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                      <h3 class="text-lg sm:text-xl font-bold text-[#F5F3EE]">${item.roleTitle}</h3>
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#111216] ${item.accentClass} border border-white/10">${item.badge}</span>
+                    </div>
+                    <p class="mt-1 text-xs sm:text-sm font-semibold ${item.accentClass}">${item.company}</p>
+                  </div>
+                  <span class="font-mono text-xs text-[#9CA3AF] bg-black px-3 py-1.5 rounded-lg border border-white/[0.08] self-start sm:self-center shrink-0">
+                    ${item.period}
+                  </span>
+                </div>
+                <ul class="mt-4 space-y-2 text-sm text-[#9CA3AF] list-disc list-inside leading-relaxed">
+                  ${item.bullets.map(b => `<li>${b}</li>`).join('')}
+                </ul>
+              </article>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 3. Categorized Skills Cards
+      const skillsEl = document.getElementById('skillsContainer');
+      if (skillsEl) {
+        skillsEl.innerHTML = PORTFOLIO_DATA.skills.map(group => `
+          <div class="electric-card-wrapper">
+            <div class="electric-card p-6 sm:p-7 h-full">
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-black border ${group.iconBorder} flex items-center justify-center">
+                  ${group.iconHtml}
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-[#F5F3EE]">${group.category}</h3>
+                  <p class="font-mono text-[11px] text-[#9CA3AF]">${group.subtitle}</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                ${group.items.map(item => `
+                  <div class="skill-logo-pill px-3 py-2.5 rounded-xl bg-black border border-white/[0.08] flex items-center gap-2.5">
+                    ${item.logoHtml}
+                    <span class="font-mono text-xs font-semibold text-[#F5F3EE]">${item.name}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const foundationsEl = document.getElementById('coreFoundationsContainer');
+      if (foundationsEl) {
+        foundationsEl.innerHTML = PORTFOLIO_DATA.coreFoundations.map(f => `
+          <span class="px-3 py-1 rounded-full bg-black border border-white/[0.08] flex items-center gap-1.5">
+            <i class="${f.icon}"></i> ${f.label}
+          </span>
+        `).join('');
+      }
+
+      // 4. Education (Exact Percentages Only — Zero University or School Names)
+      const eduEl = document.getElementById('educationContainer');
+      if (eduEl) {
+        eduEl.innerHTML = PORTFOLIO_DATA.education.map(edu => `
+          <div class="electric-card-wrapper">
+            <div class="electric-card ${edu.largeTitle ? 'p-6' : 'p-5'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs ${edu.periodColor}">${edu.period}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-black border ${edu.badgeStyle} font-mono text-xs font-bold">
+                  ${edu.score}
+                </span>
+              </div>
+              <h3 class="mt-1.5 ${edu.largeTitle ? 'text-lg' : 'text-base'} font-bold text-[#F5F3EE]">${edu.degree}</h3>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 5. All 9 Verified Certifications
+      const certsHeading = document.getElementById('certificationsHeading');
+      if (certsHeading) {
+        certsHeading.textContent = `Verified Certifications (${PORTFOLIO_DATA.certifications.length})`;
+      }
+
+      const certsGrid = document.getElementById('certificationsGrid');
+      if (certsGrid) {
+        certsGrid.innerHTML = PORTFOLIO_DATA.certifications.map(cert => `
+          <div class="p-3 rounded-xl bg-black border border-white/[0.08] flex items-start gap-2.5 ${cert.fullSpan ? 'sm:col-span-2' : ''}">
+            ${cert.iconHtml}
+            <div>
+              <p class="font-semibold text-[#F5F3EE]">${cert.title}</p>
+              <p class="text-[#9CA3AF] font-mono text-[11px]">${cert.issuer}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 6. All 6 LeetCode Badges
+      const badgesGrid = document.getElementById('leetcodeBadgesGrid');
+      if (badgesGrid) {
+        badgesGrid.innerHTML = PORTFOLIO_DATA.leetcodeBadges.map(badge => `
+          <div class="skill-logo-pill p-4 rounded-2xl bg-black border ${badge.border} flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-black border ${badge.iconBorder} flex items-center justify-center shrink-0">
+              <i class="${badge.icon}"></i>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-wider ${badge.tagColor}">${badge.tag}</span>
+              <h4 class="text-sm font-bold text-[#F5F3EE]">${badge.title}</h4>
+              <p class="font-mono text-[11px] text-[#9CA3AF]">${badge.subtitle}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function formatRepoTitle(rawName) {
+      return (rawName || '')
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+
+    // Live Fetch from GitHub API Excluding 'devanshurawal.github.io', 'devanshurawal' & Forks
+    async function fetchGitHubRepositories(isManualSync = false) {
+      const statusEl = document.getElementById('githubSyncStatus');
+      const syncIcon = document.getElementById('syncIcon');
+      if (syncIcon) syncIcon.classList.add('fa-spin');
+      if (isManualSync && statusEl) {
+        statusEl.textContent = 'Syncing public repositories from GitHub...';
+      }
+
+      try {
+        const response = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`, {
+          headers: { Accept: 'application/vnd.github.v3+json' }
+        });
+
+        if (!response.ok) {
+          throw new Error(`GitHub API responded with status ${response.status}`);
+        }
+
+        const rawRepos = await response.json();
+
+        const filteredRepos = rawRepos.filter(repo => {
+          const normalizedName = (repo.name || '').trim().toLowerCase();
+          return !repo.fork && !EXCLUDED_REPO_NAMES.has(normalizedName);
+        });
+
+        if (!filteredRepos || filteredRepos.length === 0) {
+          throw new Error('No qualifying repositories returned');
+        }
+
+        displayedRepos = filteredRepos.map(repo => {
+          const lang = repo.language || 'Software';
+          const updatedDate = new Date(repo.updated_at).toLocaleDateString('en-IN', {
+            month: 'short',
+            year: 'numeric'
+          });
+          const topics = Array.isArray(repo.topics) && repo.topics.length > 0
+            ? repo.topics.slice(0, 4)
+            : [lang, 'Full Stack', 'Open Source'];
+
+          return {
+            id: String(repo.id),
+            name: formatRepoTitle(repo.name),
+            rawName: repo.name,
+            language: lang,
+            stars: repo.stargazers_count || 0,
+            forks: repo.forks_count || 0,
+            updatedAt: updatedDate,
+            htmlUrl: repo.html_url,
+            homepage: repo.homepage ? repo.homepage.trim() : '',
+            description: repo.description || `Engineering implementation of ${formatRepoTitle(repo.name)} built with ${lang} by Devanshu Rawal.`,
+            architecture: `Built using ${lang} (${repo.default_branch || 'main'} branch) with clean modular architecture and version-controlled source code.`,
+            highlights: [
+              `Primary Tech: ${lang} • Default Branch: ${repo.default_branch || 'main'}`,
+              `Repository Metrics: ${repo.stargazers_count || 0} Stars & ${repo.forks_count || 0} Forks`,
+              `Last Updated: ${updatedDate}`
+            ],
+            tags: topics
+          };
+        });
+
+        if (statusEl) {
+          statusEl.textContent = `Live synced ${displayedRepos.length} repositories from @DevanshuRawal`;
+        }
+        if (isManualSync) {
+          showToast(`Synced ${displayedRepos.length} projects from GitHub!`);
+        }
+      } catch (err) {
+        displayedRepos = PORTFOLIO_DATA.fallbackProjects;
+        if (statusEl) {
+          statusEl.textContent = `Showing ${displayedRepos.length} curated engineering builds`;
+        }
+      } finally {
+        if (syncIcon) syncIcon.classList.remove('fa-spin');
+        buildLanguageFilters();
+        renderRepositoryCards('ALL');
+      }
+    }
+
+    function buildLanguageFilters() {
+      const bar = document.getElementById('languageFilterBar');
+      if (!bar) return;
+
+      const languages = ['ALL', ...new Set(displayedRepos.map(r => r.language).filter(Boolean))];
+      bar.innerHTML = languages.map(lang => {
+        const isAll = lang === 'ALL';
+        const count = isAll
+          ? displayedRepos.length
+          : displayedRepos.filter(r => r.language === lang).length;
+        return `
+          <button
+            onclick="filterReposByLanguage('${lang.replace(/'/g, "\\'")}', this)"
+            class="repo-filter-btn px-4 py-2 rounded-xl text-xs ${isAll ? 'font-bold bg-[#F59E56] text-[#0B0B0F]' : 'font-medium bg-[#0B0B0F] text-[#9CA3AF] border border-white/10 hover:border-[#5EEAD4]/60'} transition-all cursor-pointer"
+          >
+            ${isAll ? `All (${count})` : `${lang} (${count})`}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterReposByLanguage(language, btnElement) {
+      document.querySelectorAll('.repo-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-[#F59E56]', 'text-[#0B0B0F]', 'font-bold');
+        btn.classList.add('bg-[#0B0B0F]', 'text-[#9CA3AF]', 'border', 'border-white/10', 'font-medium');
+      });
+      if (btnElement) {
+        btnElement.classList.remove('bg-[#0B0B0F]', 'text-[#9CA3AF]', 'border', 'border-white/10', 'font-medium');
+        btnElement.classList.add('bg-[#F59E56]', 'text-[#0B0B0F]', 'font-bold');
+      }
+      renderRepositoryCards(language);
+    }
+
+    function renderRepositoryCards(languageFilter = 'ALL') {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+
+      const filtered = languageFilter === 'ALL'
+        ? displayedRepos
+        : displayedRepos.filter(repo => repo.language === languageFilter);
+
+      grid.innerHTML = filtered.map(repo => `
+        <div class="electric-card-wrapper">
+          <article onclick="openProjectModal('${repo.id}')" class="electric-card p-6 sm:p-7 h-full flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs text-[#5EEAD4] flex items-center gap-1.5">
+                  <i class="fa-solid fa-code-branch text-[11px]"></i>
+                  <span>${repo.language}</span>
+                </span>
+                <div class="flex items-center gap-2 font-mono text-[11px] text-[#9CA3AF]">
+                  <span class="px-2 py-0.5 rounded-full bg-black border border-white/10 text-[#F29F67]">
+                    ★ ${repo.stars}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-black border border-white/10 text-[#38BDF8]">
+                    ⑂ ${repo.forks}
+                  </span>
+                  <span class="hidden sm:inline text-[#9CA3AF]/70">${repo.updatedAt}</span>
+                </div>
+              </div>
+
+              <h3 class="text-xl font-bold text-[#F5F3EE] tracking-tight">
+                ${repo.name}
+              </h3>
+
+              <p class="mt-2.5 text-sm text-[#9CA3AF] leading-relaxed line-clamp-3">
+                ${repo.description}
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                ${repo.tags.map(tag => `
+                  <span class="px-2.5 py-1 rounded-lg bg-[#111216] border border-white/10 font-mono text-[11px] text-[#F5F3EE]">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openProjectModal('${repo.id}')"
+                class="text-xs font-bold text-[#F59E56] hover:text-[#F7AE70] flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>Project Details</span>
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </button>
+
+              <div class="flex items-center gap-3">
+                ${repo.homepage ? `
+                  <a
+                    href="${repo.homepage}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="event.stopPropagation()"
+                    class="text-xs font-mono text-[#5EEAD4] hover:text-[#22D3EE] flex items-center gap-1"
+                  >
+                    <i class="fa-solid fa-globe text-[11px]"></i>
+                    <span>Live Demo</span>
+                  </a>
+                ` : ''}
+                <a
+                  href="${repo.htmlUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  class="text-xs font-mono text-[#9CA3AF] hover:text-[#F5F3EE] flex items-center gap-1.5"
+                >
+                  <i class="fa-brands fa-github"></i>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      `).join('');
+
+      attachElectricCardTilt();
+    }
+
+    // Attach 3D Perspective Tilt & Cursor Spotlight to All Electric Cards
+    function attachElectricCardTilt() {
+      document.querySelectorAll('.electric-card').forEach(card => {
+        if (card.dataset.tiltBound === 'true') return;
+        card.dataset.tiltBound = 'true';
+
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -4.5;
+          const rotateY = ((x - centerX) / centerX) * 4.5;
+
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    // Project Details Modal
+    function openProjectModal(repoId) {
+      const repo = displayedRepos.find(r => r.id === String(repoId));
+      if (!repo) return;
+
+      document.getElementById('modalRole').textContent = `${repo.language} • Updated ${repo.updatedAt}`;
+      document.getElementById('modalTitle').textContent = repo.name;
+      document.getElementById('modalProblem').textContent = repo.description;
+      document.getElementById('modalArchitecture').textContent = repo.architecture;
+
+      document.getElementById('modalTags').innerHTML = repo.tags.map(tag => `
+        <span class="px-2.5 py-1 rounded-lg bg-[#111216] border border-white/15 font-mono text-xs text-[#5EEAD4]">${tag}</span>
+      `).join('');
+
+      document.getElementById('modalHighlights').innerHTML = repo.highlights.map(item => `
+        <li>${item}</li>
+      `).join('');
+
+      document.getElementById('modalExternalLink').href = repo.htmlUrl;
+
+      const demoLink = document.getElementById('modalLiveDemoLink');
+      if (repo.homepage) {
+        demoLink.href = repo.homepage;
+        demoLink.classList.remove('hidden');
+        demoLink.classList.add('flex');
+      } else {
+        demoLink.classList.add('hidden');
+        demoLink.classList.remove('flex');
+      }
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Resume / CV Modal
+    function openResumeModal() {
+      const modal = document.getElementById('resumeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResumeModal() {
+      const modal = document.getElementById('resumeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Floating WhatsApp Quick-Chat Controls
+    function toggleWhatsAppPopup() {
+      const popup = document.getElementById('whatsappPopup');
+      if (popup) popup.classList.toggle('hidden');
+    }
+
+    function openWhatsAppWidgetAndPreset() {
+      const popup = document.getElementById('whatsappPopup');
+      if (popup) popup.classList.remove('hidden');
+    }
+
+    // Exact 5-Role Conditional Logic for Contact WhatsApp Card
+    function applyContactRolePreset(selectedRole) {
+      const msgBox = document.getElementById('recruiterMsg');
+      const customInput = document.getElementById('customRoleInput');
+      const roleRow = document.getElementById('roleSelectorRow');
+
+      if (selectedRole === 'Other') {
+        if (roleRow) {
+          roleRow.classList.remove('grid-cols-1');
+          roleRow.classList.add('grid-cols-2');
+        }
+        if (customInput) {
+          customInput.classList.remove('hidden');
+          customInput.value = '';
+          customInput.focus();
+        }
+        if (msgBox) {
+          msgBox.value = '';
+        }
+      } else {
+        if (roleRow) {
+          roleRow.classList.remove('grid-cols-2');
+          roleRow.classList.add('grid-cols-1');
+        }
+        if (customInput) {
+          customInput.classList.add('hidden');
+          customInput.value = '';
+        }
+        if (msgBox) {
+          msgBox.value = PORTFOLIO_DATA.whatsappPresets[selectedRole] || '';
+        }
+      }
+    }
+
+    function sendQuickWhatsApp(messageText) {
+      showToast('Opening WhatsApp Chat...');
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function handlePopupCustomWhatsApp(event) {
+      event.preventDefault();
+      const input = document.getElementById('popupWhatsAppInput');
+      const rawMsg = input.value.trim() || PORTFOLIO_DATA.whatsappPresets['Full Stack Developer'];
+      input.value = '';
+      sendQuickWhatsApp(rawMsg);
+    }
+
+    function handleWhatsAppFormSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('recruiterName').value.trim();
+      const selectedRole = document.getElementById('recruiterRole').value;
+      const customRole = document.getElementById('customRoleInput').value.trim();
+      const msg = document.getElementById('recruiterMsg').value.trim();
+
+      const resolvedRole = selectedRole === 'Other'
+        ? (customRole || 'Other')
+        : selectedRole;
+
+      const formattedMessage =
+        `Hi Devanshu, I'm *${name}*.\n` +
+        `*Role / Inquiry:* ${resolvedRole}\n` +
+        `*Message:* ${msg}`;
+
+      showToast('Redirecting to WhatsApp...');
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedMessage)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Clipboard & Toast Notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(successMsg);
+    }
+
+    // =========================================================================
+    // HEADER SLIDING MAGNETIC ACTIVE PILL, SCROLL PROGRESS & COMMAND PALETTE
+    // =========================================================================
+    function initHeaderNavigationAndProgress() {
+      const progressBar = document.getElementById('scrollProgressBar');
+      const navContainer = document.getElementById('navPillContainer');
+      const activePill = document.getElementById('navActivePill');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link-item'));
+      const sections = navLinks
+        .map(link => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      function moveActivePillTo(targetLink) {
+        if (!navContainer || !activePill || !targetLink) return;
+        const containerRect = navContainer.getBoundingClientRect();
+        const linkRect = targetLink.getBoundingClientRect();
+        const offsetLeft = linkRect.left - containerRect.left;
+
+        activePill.style.width = `${linkRect.width}px`;
+        activePill.style.transform = `translateX(${offsetLeft}px)`;
+        activePill.style.opacity = '1';
+
+        navLinks.forEach(l => l.classList.remove('active-nav'));
+        targetLink.classList.add('active-nav');
+      }
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+
+        let currentSectionId = sections[0]?.id || 'about-me';
+        const triggerLine = scrollTop + 180;
+
+        for (const sec of sections) {
+          if (triggerLine >= sec.offsetTop) {
+            currentSectionId = sec.id;
+          }
+        }
+
+        if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 40 && sections.length) {
+          currentSectionId = sections[sections.length - 1].id;
+        }
+
+        const matchedLink = navLinks.find(l => l.dataset.section === currentSectionId);
+        if (matchedLink) moveActivePillTo(matchedLink);
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => moveActivePillTo(link));
+      });
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI);
+      setTimeout(updateScrollUI, 60);
+    }
+
+    const COMMAND_ACTIONS = [
+      { label: 'Open WhatsApp Quick-Chat', hint: 'Direct Chat', icon: 'fa-brands fa-whatsapp text-[#25D366]', action: () => { closeCommandPalette(); openWhatsAppWidgetAndPreset(); } },
+      { label: 'View / Print Resume (PDF)', hint: 'CV Modal', icon: 'fa-regular fa-file-lines text-[#F59E56]', action: () => { closeCommandPalette(); openResumeModal(); } },
+      { label: 'Copy Email Address', hint: 'devanshurawal27@gmail.com', icon: 'fa-regular fa-envelope text-[#5EEAD4]', action: () => { closeCommandPalette(); copyText(PORTFOLIO_DATA.profile.email, 'Email copied: ' + PORTFOLIO_DATA.profile.email); } },
+      { label: 'Jump to About Me', hint: '#about-me', icon: 'fa-regular fa-user text-[#F29F67]', action: () => { closeCommandPalette(); document.getElementById('about-me')?.scrollIntoView({ behavior: 'smooth' }); } },
+      { label: 'Jump to Industrial Experience', hint: '#experience', icon: 'fa-solid fa-briefcase text-[#5EEAD4]', action: () => { closeCommandPalette(); document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' }); } },
+      { label: 'Jump to Projects', hint: '#projects', icon: 'fa-solid fa-code-branch text-[#22D3EE]', action: () => { closeCommandPalette(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); } },
+      { label: 'Jump to Skills & Tech Stack', hint: '#skills', icon: 'fa-solid fa-layer-group text-[#F59E56]', action: () => { closeCommandPalette(); document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }); } },
+      { label: 'Jump to Education & Credentials', hint: '#certifications', icon: 'fa-solid fa-award text-[#5EEAD4]', action: () => { closeCommandPalette(); document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' }); } },
+      { label: 'Jump to Contact Form', hint: '#contact', icon: 'fa-solid fa-paper-plane text-[#25D366]', action: () => { closeCommandPalette(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); } },
+      { label: 'Open GitHub Profile', hint: '@DevanshuRawal', icon: 'fa-brands fa-github text-[#F5F3EE]', action: () => { closeCommandPalette(); window.open(PORTFOLIO_DATA.profile.githubUrl, '_blank', 'noopener,noreferrer'); } }
+    ];
+
+    function renderCommandList(items) {
+      const list = document.getElementById('commandList');
+      if (!list) return;
+      if (!items.length) {
+        list.innerHTML = `<p class="px-4 py-6 text-center font-mono text-xs text-[#9CA3AF]">No matching commands found.</p>`;
+        return;
+      }
+      list.innerHTML = items.map((cmd, index) => `
+        <button
+          type="button"
+          onclick="executeCommandAction(${index}, this.dataset.label)"
+          data-label="${cmd.label.replace(/"/g, '&quot;')}"
+          class="w-full px-3.5 py-2.5 rounded-xl hover:bg-[#111216] text-left flex items-center justify-between gap-3 transition-colors cursor-pointer"
+        >
+          <span class="flex items-center gap-3 text-xs sm:text-sm text-[#F5F3EE]">
+            <i class="${cmd.icon} w-4 text-center"></i>
+            <span>${cmd.label}</span>
+          </span>
+          <span class="font-mono text-[11px] text-[#9CA3AF]">${cmd.hint}</span>
+        </button>
+      `).join('');
+    }
+
+    function executeCommandAction(_, label) {
+      const found = COMMAND_ACTIONS.find(c => c.label === label);
+      if (found) found.action();
+    }
+
+    function filterCommands(query) {
+      const q = (query || '').trim().toLowerCase();
+      const filtered = q
+        ? COMMAND_ACTIONS.filter(c => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q))
+        : COMMAND_ACTIONS;
+      renderCommandList(filtered);
+    }
+
+    function openCommandPalette() {
+      const modal = document.getElementById('commandPaletteModal');
+      const input = document.getElementById('commandSearchInput');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (input) {
+        input.value = '';
+        renderCommandList(COMMAND_ACTIONS);
+        setTimeout(() => input.focus(), 30);
+      }
+    }
+
+    function closeCommandPalette() {
+      const modal = document.getElementById('commandPaletteModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const modal = document.getElementById('commandPaletteModal');
+        if (modal && !modal.classList.contains('hidden')) {
+          closeCommandPalette();
+        } else {
+          openCommandPalette();
+        }
+      } else if (e.key === 'Escape') {
+        closeCommandPalette();
+        closeProjectModal();
+        closeResumeModal();
+      }
+    });
+
+    // Hero Interactive Three.js 3D Wireframe Core on Transparent Pitch-Black Container
+    function initHeroWireframeCore() {
+      const wrapper = document.getElementById('hero3dContainer');
+      const canvas = document.getElementById('heroPlanetCanvas');
+      if (!wrapper || !canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(45, wrapper.clientWidth / wrapper.clientHeight, 0.1, 100);
+      camera.position.z = 5.5;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setClearColor(0x000000, 0);
+      renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // Outer Mint-Teal Wireframe Icosahedron
+      const outerGeo = new THREE.IcosahedronGeometry(1.42, 1);
+      const outerMat = new THREE.MeshBasicMaterial({
+        color: 0x5EEAD4,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.78
+      });
+      const outerMesh = new THREE.Mesh(outerGeo, outerMat);
+      group.add(outerMesh);
+
+      // Inner Warm Peach-Amber Core Polyhedron
+      const innerGeo = new THREE.OctahedronGeometry(0.8, 1);
+      const innerMat = new THREE.MeshBasicMaterial({
+        color: 0xF59E56,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.78
+      });
+      const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+      group.add(innerMesh);
+
+      // Orbital Torus Ring 1 (Electric Cyan)
+      const ring1Geo = new THREE.TorusGeometry(2.02, 0.016, 16, 100);
+      const ring1Mat = new THREE.MeshBasicMaterial({ color: 0x22D3EE, transparent: true, opacity: 0.55 });
+      const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
+      ring1.rotation.x = Math.PI / 2.6;
+      ring1.rotation.y = Math.PI / 6;
+      group.add(ring1);
+
+      // Orbital Torus Ring 2 (Warm Peach-Amber)
+      const ring2Geo = new THREE.TorusGeometry(2.3, 0.014, 16, 100);
+      const ring2Mat = new THREE.MeshBasicMaterial({ color: 0xF59E56, transparent: true, opacity: 0.5 });
+      const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+      ring2.rotation.x = -Math.PI / 3;
+      ring2.rotation.y = -Math.PI / 5;
+      group.add(ring2);
+
+      // Orbital Particles Ring
+      const orbitalCount = 110;
+      const orbPositions = new Float32Array(orbitalCount * 3);
+      const orbColors = new Float32Array(orbitalCount * 3);
+      const orbPalette = [
+        new THREE.Color(0x5EEAD4),
+        new THREE.Color(0x22D3EE),
+        new THREE.Color(0xF59E56)
+      ];
+
+      for (let i = 0; i < orbitalCount; i++) {
+        const angle = (i / orbitalCount) * Math.PI * 2;
+        const radius = 1.85 + Math.random() * 0.65;
+        orbPositions[i * 3] = Math.cos(angle) * radius;
+        orbPositions[i * 3 + 1] = (Math.random() - 0.5) * 0.55;
+        orbPositions[i * 3 + 2] = Math.sin(angle) * radius;
+
+        const c = orbPalette[i % orbPalette.length];
+        orbColors[i * 3] = c.r;
+        orbColors[i * 3 + 1] = c.g;
+        orbColors[i * 3 + 2] = c.b;
+      }
+
+      const orbGeo = new THREE.BufferGeometry();
+      orbGeo.setAttribute('position', new THREE.BufferAttribute(orbPositions, 3));
+      orbGeo.setAttribute('color', new THREE.BufferAttribute(orbColors, 3));
+
+      const orbMat = new THREE.PointsMaterial({
+        size: 0.055,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.92
+      });
+      const orbitalParticles = new THREE.Points(orbGeo, orbMat);
+      orbitalParticles.rotation.z = Math.PI / 8;
+      group.add(orbitalParticles);
+
+      let targetX = 0;
+      let targetY = 0;
+
+      wrapper.addEventListener('mousemove', e => {
+        const rect = wrapper.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        targetY = nx * 0.68;
+        targetX = ny * 0.52;
+      });
+
+      wrapper.addEventListener('mouseleave', () => {
+        targetX = 0;
+        targetY = 0;
+      });
+
+      window.addEventListener('resize', () => {
+        if (!wrapper.clientWidth || !wrapper.clientHeight) return;
+        camera.aspect = wrapper.clientWidth / wrapper.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(wrapper.clientWidth, wrapper.clientHeight);
+      });
+
+      function animateCore() {
+        requestAnimationFrame(animateCore);
+        outerMesh.rotation.y += 0.005;
+        outerMesh.rotation.x += 0.0025;
+        innerMesh.rotation.y -= 0.008;
+        innerMesh.rotation.z += 0.004;
+        ring1.rotation.z += 0.004;
+        ring2.rotation.z -= 0.003;
+        orbitalParticles.rotation.y += 0.006;
+
+        group.rotation.x += (targetX - group.rotation.x) * 0.06;
+        group.rotation.y += (targetY - group.rotation.y) * 0.06;
+
+        renderer.render(scene, camera);
+      }
+      animateCore();
+    }
+
+    // Boot Application on Window Load
+    window.onload = function () {
+      renderStructuredSections();
+      initHeroWireframeCore();
+      attachElectricCardTilt();
+      initHeaderNavigationAndProgress();
+      fetchGitHubRepositories(false);
+    };
+  </script>
+</body>
+</html>
