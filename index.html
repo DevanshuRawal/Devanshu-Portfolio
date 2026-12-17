@@ -164,31 +164,15 @@
     }
 
     /* =========================================================================
-       3D PERSPECTIVE-TILT ELECTRIC BORDER CARDS (#0B0B0F + TEAL/AMBER GLOW)
+       ELECTRIC BORDER CARDS (#0B0B0F + TEAL/AMBER GLOW)
        ========================================================================= */
-    @property --electric-angle {
-      syntax: '<angle>';
-      initial-value: 0deg;
-      inherits: false;
-    }
-
-    @keyframes spinElectricBorder {
-      0% { --electric-angle: 0deg; }
-      100% { --electric-angle: 360deg; }
-    }
-
     .electric-card-wrapper {
-      perspective: 1100px;
     }
 
     .electric-card {
       position: relative;
       border-radius: 1.25rem;
       background-color: #0B0B0F !important;
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
-      --mouse-x: 50%;
-      --mouse-y: 50%;
     }
 
     .electric-card::before {
@@ -198,7 +182,7 @@
       border-radius: inherit;
       padding: 1.5px;
       background: conic-gradient(
-        from var(--electric-angle),
+        from 0deg,
         rgba(245, 158, 86, 0.42),
         rgba(94, 234, 212, 0.32),
         rgba(34, 211, 238, 0.25),
@@ -208,39 +192,17 @@
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
-      animation: spinElectricBorder 6s linear infinite;
-      transition: opacity 0.3s ease;
       opacity: 0.72;
     }
 
     .electric-card:hover::before {
       background: conic-gradient(
-        from var(--electric-angle),
+        from 0deg,
         #F59E56,
         #5EEAD4,
         #22D3EE,
         #F59E56
       );
-      opacity: 1;
-    }
-
-    .electric-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(
-        380px circle at var(--mouse-x) var(--mouse-y),
-        rgba(94, 234, 212, 0.11),
-        rgba(245, 158, 86, 0.06) 45%,
-        transparent 75%
-      );
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-
-    .electric-card:hover::after {
       opacity: 1;
     }
 
@@ -253,14 +215,25 @@
       background: radial-gradient(circle at 50% 35%, rgba(45, 212, 191, 0.16) 0%, rgba(13, 14, 18, 0.96) 62%, #0B0B0F 100%) !important;
     }
 
-    /* Skill Pill Hover Micro-Interaction */
-    .skill-logo-pill {
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
+    /* Skill Pill Hover */
     .skill-logo-pill:hover {
-      transform: translateY(-2px);
       border-color: rgba(94, 234, 212, 0.6);
       box-shadow: 0 6px 18px -6px rgba(94, 234, 212, 0.24);
+    }
+
+    /* Education Card In-Flow Expandable Details (Never overlaps sibling cards) */
+    .edu-details-panel {
+      display: none;
+    }
+    .edu-card:hover .edu-details-panel,
+    .edu-card:focus-within .edu-details-panel,
+    .edu-card.is-pinned .edu-details-panel {
+      display: block;
+    }
+    .edu-card:hover .edu-chevron,
+    .edu-card.is-pinned .edu-chevron {
+      transform: rotate(180deg);
+      color: #5EEAD4;
     }
 
     /* Floating Orb Animations */
@@ -413,7 +386,7 @@
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0B0B0F] border border-white/10 shadow-[0_0_20px_rgba(94,234,212,0.1)]">
             <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E] shadow-[0_0_10px_#22C55E] animate-pulse"></span>
-            <span class="font-mono text-xs font-semibold text-[#F5F3EE] tracking-wider">OPEN TO SDE, FULL-STACK &amp; WORDPRESS ROLES</span>
+            <span class="font-mono text-xs font-semibold text-[#F5F3EE] tracking-wider">FULL STACK ENGINEER • OPEN TO SDE &amp; FULL-STACK ROLES</span>
           </div>
 
           <div>
@@ -423,19 +396,19 @@
 
             <div class="mt-4 flex flex-wrap items-center gap-2 font-mono text-xs">
               <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#F29F67] font-semibold">
-                Full Stack Developer
+                Full Stack Engineer
               </span>
               <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#5EEAD4] font-semibold">
-                WordPress Developer
+                Java &amp; Spring Boot
               </span>
               <span class="px-3.5 py-1.5 rounded-full bg-[#111216] border border-white/10 text-[#38BDF8] font-semibold">
-                Problem Solver
+                React.js &amp; AI Pipelines
               </span>
             </div>
           </div>
 
           <p class="text-sm sm:text-base text-[#9CA3AF] leading-relaxed max-w-2xl">
-            I engineer scalable, high-performance web applications and modern digital platforms—combining clean frontend interfaces with reliable backend architecture. Whether building custom full-stack software in <strong class="text-[#F5F3EE] font-semibold">React.js, Java, Spring Boot, MySQL, and Python</strong> or shipping fast <strong class="text-[#5EEAD4] font-semibold">WordPress &amp; Elementor</strong> websites, I focus on clean code, rigorous testing, and dependable execution.
+            Full Stack Engineer at <strong class="text-[#F5F3EE] font-semibold">Indoria Technologies</strong> and B.Tech CSE graduate with hands-on experience in <strong class="text-[#F5F3EE] font-semibold">React.js, Java, Spring Boot, MySQL, and RESTful APIs</strong>. Backed by AI model validation experience (<strong class="text-[#5EEAD4] font-semibold">Nokia client</strong>), <strong class="text-[#5EEAD4] font-semibold">300+ DSA problems</strong>, and <strong class="text-[#F29F67] font-semibold">12 verified certifications</strong>, I build reliable, production-ready software.
           </p>
 
           <!-- Social Icon Links -->
@@ -447,7 +420,7 @@
               class="px-3.5 py-2 rounded-full bg-[#0B0B0F] border border-white/10 hover:border-[#F59E56] text-[#F5F3EE] hover:text-[#F59E56] flex items-center gap-2 transition-all"
             >
               <i class="fa-brands fa-github text-[#F59E56]"></i>
-              <span>Github</span>
+              <span>GitHub</span>
             </a>
             <a
               href="https://www.linkedin.com/in/devanshu-rawal?utm_source=share_via&utm_content=profile&utm_medium=member_android"
@@ -529,7 +502,7 @@
             </div>
 
             <div class="orb-float-3 absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-black/90 border border-[#22D3EE]/50 font-mono text-[11px] text-[#38BDF8] pointer-events-none">
-              🏆 300+ DSA Problems
+              🏆 300+ DSA • 12 Certs
             </div>
           </div>
         </div>
@@ -630,7 +603,7 @@
             <div>
               <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#5EEAD4] animate-pulse"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#5EEAD4]"></span>
                   <span class="font-mono text-xs uppercase tracking-wider text-[#9CA3AF]">Engineering Snapshot</span>
                 </div>
                 <span class="px-2.5 py-1 rounded-full bg-black/80 border border-[#5EEAD4]/40 font-mono text-[11px] text-[#5EEAD4]">
@@ -719,7 +692,7 @@
 
       <!-- Projects Grid -->
       <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="rounded-2xl bg-[#0B0B0F] border border-white/10 p-6 animate-pulse space-y-4">
+        <div class="rounded-2xl bg-[#0B0B0F] border border-white/10 p-6 space-y-4">
           <div class="h-4 w-28 bg-[#0D0E12] rounded"></div>
           <div class="h-6 w-3/4 bg-[#0D0E12] rounded"></div>
           <div class="h-14 w-full bg-[#0D0E12] rounded"></div>
@@ -728,7 +701,7 @@
             <div class="h-6 w-20 bg-[#0D0E12] rounded"></div>
           </div>
         </div>
-        <div class="rounded-2xl bg-[#0B0B0F] border border-white/10 p-6 animate-pulse space-y-4">
+        <div class="rounded-2xl bg-[#0B0B0F] border border-white/10 p-6 space-y-4">
           <div class="h-4 w-28 bg-[#0D0E12] rounded"></div>
           <div class="h-6 w-2/3 bg-[#0D0E12] rounded"></div>
           <div class="h-14 w-full bg-[#0D0E12] rounded"></div>
@@ -754,9 +727,11 @@
       <div id="skillsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
 
       <!-- Core Engineering Foundations Strip -->
-      <div class="mt-6 p-4 rounded-2xl bg-[#0B0B0F] border border-white/10 flex flex-wrap items-center justify-between gap-3">
-        <span class="font-mono text-xs text-[#5EEAD4] uppercase tracking-wider">Core Engineering Foundations:</span>
-        <div id="coreFoundationsContainer" class="flex flex-wrap gap-2 font-mono text-xs text-[#F5F3EE]"></div>
+      <div class="mt-6 electric-card-wrapper">
+        <div class="electric-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <span class="font-mono text-xs text-[#5EEAD4] uppercase tracking-wider">Core Engineering Foundations:</span>
+          <div id="coreFoundationsContainer" class="flex flex-wrap gap-2 font-mono text-xs text-[#F5F3EE]"></div>
+        </div>
       </div>
     </section>
 
@@ -1176,13 +1151,10 @@
           dotColor: 'bg-[#F59E56] shadow-[0_0_14px_#F59E56]',
           accentClass: 'text-[#F29F67]',
           bullets: [
-            'Served as a key Full Stack Developer, taking end-to-end ownership of the <strong class="text-[#F5F3EE]">SDLC and STLC</strong> to design, build, and deploy production-ready web application modules.',
-            'Collaborated closely with cross-functional team members, translating business requirements into scalable UI/UX designs and high-performance backend architectures.',
-            'Engineered responsive, dynamic frontend interfaces from scratch using <strong class="text-[#F5F3EE]">React.js, HTML5, and CSS3</strong>, ensuring clean component modularity and cross-browser responsiveness.',
-            'Architected robust backend microservices and <strong class="text-[#F5F3EE]">RESTful APIs</strong> using <strong class="text-[#F5F3EE]">Java and Spring Boot</strong>, streamlining client-server communication and payload delivery.',
-            'Designed and optimized relational database schemas in <strong class="text-[#F5F3EE]">MySQL</strong>, implementing indexing and complex SQL queries that reduced latency and maintained strict data integrity.',
-            'Automated routine backend data pipelines and integration workflows, cutting down manual maintenance tasks and significantly improving system availability.',
-            'Utilized <strong class="text-[#F5F3EE]">Git, GitHub, and Postman</strong> for version control, collaborative code reviews, thorough API endpoint testing, and agile issue tracking throughout the release lifecycle.'
+            'Owned end-to-end <strong class="text-[#F5F3EE]">SDLC &amp; STLC</strong> to design, build, and deploy scalable production web modules with cross-functional teams.',
+            'Built responsive, modular frontends using <strong class="text-[#F5F3EE]">React.js, HTML5, and CSS3</strong> for clean UI/UX across browsers.',
+            'Architected <strong class="text-[#F5F3EE]">Java &amp; Spring Boot</strong> microservices and <strong class="text-[#F5F3EE]">RESTful APIs</strong>, backed by optimized <strong class="text-[#F5F3EE]">MySQL</strong> schemas and automated data pipelines.',
+            'Used <strong class="text-[#F5F3EE]">Git, GitHub, and Postman</strong> for version control, code reviews, API testing, and agile release tracking.'
           ]
         },
         {
@@ -1359,11 +1331,17 @@
       education: [
         {
           period: '2022 – 2026',
-          score: '91%',
+          score: '7.58 CGPA',
           degree: 'B.Tech in Computer Science & Engineering',
           periodColor: 'text-[#F29F67]',
           badgeStyle: 'border-[#F59E56]/60 text-[#F29F67]',
-          largeTitle: true
+          popupBorder: 'border-[#F59E56]/50',
+          largeTitle: true,
+          details: [
+            { label: 'College', value: 'Poornima University, Jaipur' },
+            { label: 'Branch', value: 'Computer Science & Engineering' },
+            { label: 'CGPA', value: '7.58' }
+          ]
         },
         {
           period: '2020 – 2021',
@@ -1371,7 +1349,13 @@
           degree: 'Senior Secondary (Class XII)',
           periodColor: 'text-[#5EEAD4]',
           badgeStyle: 'border-[#5EEAD4]/50 text-[#5EEAD4]',
-          largeTitle: false
+          popupBorder: 'border-[#5EEAD4]/50',
+          largeTitle: false,
+          details: [
+            { label: 'School', value: 'Adarsh Vidhya Mandir, Sirohi' },
+            { label: 'Percentage', value: '91%' },
+            { label: 'Subjects', value: 'Physics, Chemistry, Mathematics (PCM)' }
+          ]
         },
         {
           period: '2018 – 2019',
@@ -1379,22 +1363,27 @@
           degree: 'Secondary (Class X)',
           periodColor: 'text-[#38BDF8]',
           badgeStyle: 'border-[#22D3EE]/50 text-[#38BDF8]',
-          largeTitle: false
+          popupBorder: 'border-[#22D3EE]/50',
+          largeTitle: false,
+          details: [
+            { label: 'School', value: 'Adarsh Vidhya Mandir Reodar, Sirohi' },
+            { label: 'Percentage', value: '69%' }
+          ]
         }
       ],
-certifications: [
-        { title: 'Software Engineer', issuer: 'HackerRank (2026)', iconHtml: '<i class="fa-brands fa-hackerrank text-[#5EEAD4] text-sm mt-0.5"></i>' },
-        { title: 'Frontend Developer (React)', issuer: 'HackerRank (2026)', iconHtml: '<i class="devicon-react-original colored text-sm mt-0.5"></i>' },
-        { title: '160 Days of Problem Solving', issuer: 'GeeksforGeeks (2026)', iconHtml: '<i class="fa-solid fa-code text-[#F29F67] text-sm mt-0.5"></i>' },
-        { title: 'AWS Academy Cloud Architecting', issuer: 'AWS (2025)', iconHtml: '<i class="fa-brands fa-aws text-[#F59E56] text-sm mt-0.5"></i>' },
-        { title: 'Technology Job Simulation', issuer: 'Deloitte Australia (2026)', iconHtml: '<i class="fa-solid fa-briefcase text-[#38BDF8] text-sm mt-0.5"></i>' },
-        { title: 'Data Analytics', issuer: 'Deloitte Australia (2026)', iconHtml: '<i class="fa-solid fa-chart-pie text-[#5EEAD4] text-sm mt-0.5"></i>' },
-        { title: 'GenAI Powered Data Analytics', issuer: 'Tata (2026)', iconHtml: '<i class="fa-solid fa-microchip text-[#F29F67] text-sm mt-0.5"></i>' },
-        { title: 'AU Project Finance', issuer: 'White & Case (2026)', iconHtml: '<i class="fa-solid fa-scale-balanced text-[#38BDF8] text-sm mt-0.5"></i>' },
-        { title: 'MongoDB Overview: Core Concepts and Architecture', issuer: 'MongoDB (Sep 2026)', iconHtml: '<i class="devicon-mongodb-plain colored text-sm mt-0.5"></i>' },
-        { title: 'CRUD Operations in MongoDB', issuer: 'MongoDB (Sep 2026)', iconHtml: '<i class="devicon-mongodb-plain colored text-sm mt-0.5"></i>' },
-        { title: 'GfG 160 - 160 Days of Problem Solving', issuer: 'GeeksforGeeks (Sep 2026)', iconHtml: '<i class="fa-solid fa-code text-[#5EEAD4] text-sm mt-0.5"></i>' },
-        { title: 'SQL (Basic)', issuer: 'HackerRank', iconHtml: '<i class="devicon-mysql-original colored text-sm mt-0.5"></i>' }
+      certifications: [
+        { title: 'Software Engineer', issuer: 'HackerRank (2026)', url: 'https://www.hackerrank.com/certificates/367e03800200', iconHtml: '<i class="fa-brands fa-hackerrank text-[#5EEAD4] text-sm mt-0.5"></i>' },
+        { title: 'Frontend Developer (React)', issuer: 'HackerRank (2026)', url: 'https://www.hackerrank.com/certificates/8ce89548e5fb', iconHtml: '<i class="devicon-react-original colored text-sm mt-0.5"></i>' },
+        { title: '160 Days of Problem Solving', issuer: 'GeeksforGeeks (2026)', url: 'https://www.geeksforgeeks.org/certificate/47bc82e07260b0340cfe4c16d44a019a?utm_source=socials&utm_medium=cc_link', iconHtml: '<i class="fa-solid fa-code text-[#F29F67] text-sm mt-0.5"></i>' },
+        { title: 'AWS Academy Cloud Architecting', issuer: 'AWS (2025)', url: 'https://www.credly.com/badges/709c7090-f42d-4d9d-82e8-5898310c2c4a/linked_in_profile', iconHtml: '<i class="fa-brands fa-aws text-[#F59E56] text-sm mt-0.5"></i>' },
+        { title: 'Technology Job Simulation', issuer: 'Deloitte Australia (2026)', url: 'https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_6950a11939ff7eaad9f742da_1782276949807_completion_certificate.pdf', iconHtml: '<i class="fa-solid fa-briefcase text-[#38BDF8] text-sm mt-0.5"></i>' },
+        { title: 'Data Analytics', issuer: 'Deloitte Australia (2026)', url: 'https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6950a11939ff7eaad9f742da_1782279544962_completion_certificate.pdf', iconHtml: '<i class="fa-solid fa-chart-pie text-[#5EEAD4] text-sm mt-0.5"></i>' },
+        { title: 'GenAI Powered Data Analytics', issuer: 'Tata (2026)', url: 'https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/gMTdCXwDdLYoXZ3wG_ifobHAoMjQs9s6bKS_6950a11939ff7eaad9f742da_1782278473610_completion_certificate.pdf', iconHtml: '<i class="fa-solid fa-microchip text-[#F29F67] text-sm mt-0.5"></i>' },
+        { title: 'AU Project Finance', issuer: 'White & Case (2026)', url: 'https://www.theforage.com/completion-certificates/9hK4eiXfvszdvjn3j/M3EJpDgbqw7uzcRyL_9hK4eiXfvszdvjn3j_6950a11939ff7eaad9f742da_1782278660639_completion_certificate.pdf', iconHtml: '<i class="fa-solid fa-scale-balanced text-[#38BDF8] text-sm mt-0.5"></i>' },
+        { title: 'MongoDB Overview: Core Concepts and Architecture', issuer: 'MongoDB (Sep 2026)', url: 'https://www.credly.com/badges/dc869ec4-8285-4509-9807-fc1463edcf8c/public_url', iconHtml: '<i class="devicon-mongodb-plain colored text-sm mt-0.5"></i>' },
+        { title: 'CRUD Operations in MongoDB', issuer: 'MongoDB (Sep 2026)', url: 'https://www.credly.com/badges/2424a61c-ce34-4693-b846-42e178552062/public_url', iconHtml: '<i class="devicon-mongodb-plain colored text-sm mt-0.5"></i>' },
+        { title: 'SQL (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/7c8326bd31fb', iconHtml: '<i class="devicon-mysql-original colored text-sm mt-0.5"></i>' },
+        { title: 'C# (Basic)', issuer: 'HackerRank', url: 'https://www.hackerrank.com/certificates/c8024728cf3b', iconHtml: '<i class="devicon-csharp-plain colored text-sm mt-0.5"></i>' }
       ],
 
       leetcodeBadges: [
@@ -1518,7 +1507,7 @@ certifications: [
       const foundationsEl = document.getElementById('coreFoundationsContainer');
       if (foundationsEl) {
         foundationsEl.innerHTML = PORTFOLIO_DATA.coreFoundations.map(f => `
-          <span class="px-3 py-1 rounded-full bg-black border border-white/[0.08] flex items-center gap-1.5">
+          <span class="skill-logo-pill px-3 py-1.5 rounded-full bg-black border border-white/[0.08] flex items-center gap-1.5">
             <i class="${f.icon}"></i> ${f.label}
           </span>
         `).join('');
@@ -1528,14 +1517,32 @@ certifications: [
       if (eduEl) {
         eduEl.innerHTML = PORTFOLIO_DATA.education.map(edu => `
           <div class="electric-card-wrapper">
-            <div class="electric-card ${edu.largeTitle ? 'p-6' : 'p-5'}">
+            <div class="electric-card edu-card ${edu.largeTitle ? 'p-6' : 'p-5'} cursor-pointer" tabindex="0" onclick="this.classList.toggle('is-pinned')">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs ${edu.periodColor}">${edu.period}</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-black border ${edu.badgeStyle} font-mono text-xs font-bold">
                   ${edu.score}
                 </span>
               </div>
-              <h3 class="mt-1.5 ${edu.largeTitle ? 'text-lg' : 'text-base'} font-bold text-[#F5F3EE]">${edu.degree}</h3>
+              <h3 class="mt-1.5 ${edu.largeTitle ? 'text-lg' : 'text-base'} font-bold text-[#F5F3EE] flex items-center justify-between gap-2">
+                <span>${edu.degree}</span>
+                <span class="inline-flex items-center gap-1 font-mono text-[10px] font-medium text-[#9CA3AF] shrink-0">
+                  <span class="hidden sm:inline">Details</span>
+                  <i class="fa-solid fa-chevron-down edu-chevron text-[10px]"></i>
+                </span>
+              </h3>
+
+              <!-- In-Flow Expandable Details Panel (Hover or Click to Pin) -->
+              <div class="edu-details-panel mt-4 pt-3.5 border-t border-white/10">
+                <div class="rounded-xl bg-black/80 border ${edu.popupBorder} p-3.5 space-y-2.5 text-xs">
+                  ${edu.details.map(d => `
+                    <div class="flex items-start justify-between gap-3 border-b border-white/[0.06] pb-2 last:border-b-0 last:pb-0">
+                      <span class="font-mono text-[#9CA3AF] shrink-0">${d.label}</span>
+                      <span class="text-right font-semibold text-[#F5F3EE]">${d.value}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
             </div>
           </div>
         `).join('');
@@ -1548,15 +1555,33 @@ certifications: [
 
       const certsGrid = document.getElementById('certificationsGrid');
       if (certsGrid) {
-        certsGrid.innerHTML = PORTFOLIO_DATA.certifications.map(cert => `
-          <div class="p-3 rounded-xl bg-black border border-white/[0.08] flex items-start gap-2.5 ${cert.fullSpan ? 'sm:col-span-2' : ''}">
+        certsGrid.innerHTML = PORTFOLIO_DATA.certifications.map(cert => {
+          const hasUrl = Boolean(cert.url && cert.url.trim());
+          const inner = `
             ${cert.iconHtml}
-            <div>
-              <p class="font-semibold text-[#F5F3EE]">${cert.title}</p>
-              <p class="text-[#9CA3AF] font-mono text-[11px]">${cert.issuer}</p>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <p class="font-semibold text-[#F5F3EE] leading-snug">${cert.title}</p>
+                ${hasUrl ? `<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#5EEAD4]/10 border border-[#5EEAD4]/40 font-mono text-[10px] text-[#5EEAD4]">Verify <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></span>` : ''}
+              </div>
+              <p class="text-[#9CA3AF] font-mono text-[11px] mt-0.5">${cert.issuer}</p>
             </div>
-          </div>
-        `).join('');
+          `;
+
+          if (hasUrl) {
+            return `
+              <a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-black border border-white/[0.08] hover:border-[#5EEAD4]/60 flex items-start gap-2.5 cursor-pointer ${cert.fullSpan ? 'sm:col-span-2' : ''}">
+                ${inner}
+              </a>
+            `;
+          }
+
+          return `
+            <div class="p-3 rounded-xl bg-black border border-white/[0.08] flex items-start gap-2.5 ${cert.fullSpan ? 'sm:col-span-2' : ''}">
+              ${inner}
+            </div>
+          `;
+        }).join('');
       }
 
       const badgesGrid = document.getElementById('leetcodeBadgesGrid');
@@ -1701,7 +1726,13 @@ certifications: [
         ? displayedRepos
         : displayedRepos.filter(repo => repo.language === languageFilter);
 
-      grid.innerHTML = filtered.map(repo => `
+      const sorted = [...filtered].sort((a, b) => {
+        const aHasDemo = Boolean(a.homepage && a.homepage.trim());
+        const bHasDemo = Boolean(b.homepage && b.homepage.trim());
+        return Number(bHasDemo) - Number(aHasDemo);
+      });
+
+      grid.innerHTML = sorted.map(repo => `
         <div class="electric-card-wrapper">
           <article onclick="openProjectModal('${repo.id}')" class="electric-card p-6 sm:p-7 h-full flex flex-col justify-between cursor-pointer">
             <div>
@@ -1781,28 +1812,7 @@ certifications: [
     }
 
     function attachElectricCardTilt() {
-      document.querySelectorAll('.electric-card').forEach(card => {
-        if (card.dataset.tiltBound === 'true') return;
-        card.dataset.tiltBound = 'true';
-
-        card.addEventListener('mousemove', e => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -4.5;
-          const rotateY = ((x - centerX) / centerX) * 4.5;
-
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
-          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
-        });
-      });
+      // Animations disabled for non-hero sections
     }
 
     function openProjectModal(repoId) {
